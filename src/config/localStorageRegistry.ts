@@ -1,0 +1,387 @@
+/**
+ * Canonical registry of browser localStorage keys permitted across Atrium.
+ * Guarded by scripts/ci/phase1-guards.mjs (Section 12.5).
+ */
+export interface LocalStorageKeyEntry {
+  key: string;
+  scope: 'ui_preference' | 'offline_sync' | 'legacy_migration' | 'auth_onboarding' | 'vertical_cache';
+  preserveOnCacheReset: boolean;
+  notes: string;
+}
+
+export const LOCAL_STORAGE_REGISTRY: readonly LocalStorageKeyEntry[] = [
+  // Sync & offline mutation resilience (NEVER wipe on ErrorBoundary reset)
+  {
+    key: 'atrium_offline_mutation_queue_v1',
+    scope: 'offline_sync',
+    preserveOnCacheReset: true,
+    notes: 'Pending Supabase mutations waiting for replay',
+  },
+  {
+    key: 'atrium_offline_quarantine_v1',
+    scope: 'offline_sync',
+    preserveOnCacheReset: true,
+    notes: 'Poison/non-retryable failed offline mutations quarantined for export/inspection',
+  },
+  {
+    key: 'atrium_client_device_id_v1',
+    scope: 'offline_sync',
+    preserveOnCacheReset: true,
+    notes: 'Persistent terminal/device UUID for trace envelopes and reserved number blocks',
+  },
+  {
+    key: 'atrium_delta_sync_cursors_v1',
+    scope: 'offline_sync',
+    preserveOnCacheReset: false,
+    notes: 'Per-branch Supabase delta-sync cursor timestamps',
+  },
+  {
+    key: 'atrium_device_seq_blocks_v1',
+    scope: 'offline_sync',
+    preserveOnCacheReset: true,
+    notes: 'Device-reserved offline numbering blocks (walk-in tickets & deposit receipts only)',
+  },
+  {
+    key: 'atrium_security_audit_logs_v1',
+    scope: 'offline_sync',
+    preserveOnCacheReset: true,
+    notes: 'Deduped local security audit log buffer for access-denied route events',
+  },
+
+  // Primary app cache & UI preferences
+  {
+    key: 'atrium_erp_desktop_v2',
+    scope: 'legacy_migration',
+    preserveOnCacheReset: false,
+    notes: 'Primary store snapshot (also used for Step 7a/7b local payroll/attendance migration)',
+  },
+  {
+    key: 'atrium_app_state_v1',
+    scope: 'legacy_migration',
+    preserveOnCacheReset: false,
+    notes: 'Legacy state snapshot cleared on recovery reset',
+  },
+  {
+    key: 'atrium_app_state_v2',
+    scope: 'legacy_migration',
+    preserveOnCacheReset: false,
+    notes: 'Legacy state snapshot cleared on recovery reset',
+  },
+  {
+    key: 'atrium_v2_full',
+    scope: 'legacy_migration',
+    preserveOnCacheReset: false,
+    notes: 'Legacy v2 hydration marker',
+  },
+  {
+    key: 'atrium_has_onboarded_v1',
+    scope: 'auth_onboarding',
+    preserveOnCacheReset: false,
+    notes: 'Browser onboarding completion flag',
+  },
+  {
+    key: 'atrium_pending_onboarding_v1',
+    scope: 'auth_onboarding',
+    preserveOnCacheReset: true,
+    notes: 'Temporary onboarding answers & preferences preserved across email confirmation before final workspace provisioning',
+  },
+  {
+    key: 'atrium_language',
+    scope: 'ui_preference',
+    preserveOnCacheReset: true,
+    notes: 'Selected UI language (en|fr|ar)',
+  },
+  {
+    key: 'atrium_language_mode',
+    scope: 'ui_preference',
+    preserveOnCacheReset: true,
+    notes: 'Language selection mode (auto|manual)',
+  },
+  {
+    key: 'atrium_density',
+    scope: 'ui_preference',
+    preserveOnCacheReset: true,
+    notes: 'UI layout density (compact|default|comfortable)',
+  },
+  {
+    key: 'atrium_palette',
+    scope: 'ui_preference',
+    preserveOnCacheReset: true,
+    notes: 'Selected UI colour palette (default|calm|color|pro|dune|orchid|cobalt|mocha|emerald|signal|glacier|ruby|spectrum|aurora|sunrise|cotton|mist|peach)',
+  },
+  {
+    key: 'atrium_theme',
+    scope: 'ui_preference',
+    preserveOnCacheReset: true,
+    notes: 'Resolved UI colour scheme cache (light|dark)',
+  },
+  {
+    key: 'atrium_theme_mode',
+    scope: 'ui_preference',
+    preserveOnCacheReset: true,
+    notes: 'UI colour scheme preference mode (auto|light|dark)',
+  },
+  {
+    key: 'atrium_list_pod_expanded',
+    scope: 'ui_preference',
+    preserveOnCacheReset: true,
+    notes: 'Legacy global list pod expanded preference (retained for fallback)',
+  },
+  {
+    key: 'atrium_list_pod_expanded_by_screen',
+    scope: 'ui_preference',
+    preserveOnCacheReset: true,
+    notes: 'Per-screen list pod expanded preference map',
+  },
+  {
+    key: 'atrium_motion_tier',
+    scope: 'ui_preference',
+    preserveOnCacheReset: true,
+    notes: 'Fast-boot unified motion tier cache (full|lite|off)',
+  },
+  {
+    key: 'atrium_user_motion_prefs',
+    scope: 'ui_preference',
+    preserveOnCacheReset: true,
+    notes: 'Per-user/staff/device personal motion tier overrides',
+  },
+  {
+    key: 'atrium_workspace_motion_defaults',
+    scope: 'ui_preference',
+    preserveOnCacheReset: true,
+    notes: 'Cached per-workspace default motion tier configured by owner/admin',
+  },
+  {
+    key: 'atrium_user_sound_prefs',
+    scope: 'ui_preference',
+    preserveOnCacheReset: true,
+    notes: 'Per-user/staff/device Web Audio mute and volume preferences',
+  },
+  {
+    key: 'atrium_user_tooltip_prefs',
+    scope: 'ui_preference',
+    preserveOnCacheReset: true,
+    notes: 'Per-user/staff/device tooltip visibility preference',
+  },
+  {
+    key: 'atrium_user_kpi_banner_prefs',
+    scope: 'ui_preference',
+    preserveOnCacheReset: true,
+    notes: 'Per-user/staff KPI accordion banner expanded state and soft-blur reveal preferences',
+  },
+
+  // Step 7 Payroll & Attendance Migration keys (retained 1 release as read-only backup)
+  {
+    key: 'atrium_staff_attendance_logs_v1',
+    scope: 'legacy_migration',
+    preserveOnCacheReset: true,
+    notes: 'Legacy staff attendance punch cache for Step 7a dry-run / 7b backfill',
+  },
+  {
+    key: 'atrium_staff_salary_advances_v1',
+    scope: 'legacy_migration',
+    preserveOnCacheReset: true,
+    notes: 'Legacy staff salary advances cache for Step 7a dry-run / 7b backfill',
+  },
+  {
+    key: 'atrium_staff_payroll_runs_v1',
+    scope: 'legacy_migration',
+    preserveOnCacheReset: true,
+    notes: 'Legacy payroll runs cache for Step 7a dry-run / 7b backfill',
+  },
+  {
+    key: 'atrium_staff_payroll_slips_v1',
+    scope: 'legacy_migration',
+    preserveOnCacheReset: true,
+    notes: 'Legacy payroll slips cache for Step 7a dry-run / 7b backfill',
+  },
+  {
+    key: 'atrium_payroll_migration_v1_done',
+    scope: 'legacy_migration',
+    preserveOnCacheReset: true,
+    notes: 'Step 7b one-time payroll/attendance DB backfill completion marker',
+  },
+  {
+    key: 'atrium_logistics_tariffs_v1',
+    scope: 'legacy_migration',
+    preserveOnCacheReset: false,
+    notes: 'Legacy wilaya tariff cache migrated to logistics_wilaya_tariffs in Step 2',
+  },
+  {
+    key: 'atrium_storage_schema_version_v1',
+    scope: 'legacy_migration',
+    preserveOnCacheReset: true,
+    notes: 'Phase 5 Section 9 versioned browser cache schema migration marker',
+  },
+
+  // Vertical local caches (Group B — Phase 5 consolidation tracked in Section 9)
+  { key: 'atrium_agri_cycles_v2', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Group B cache' },
+  { key: 'atrium_agri_dairy_cows_v2', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Group B cache' },
+  { key: 'atrium_agri_milking_v2', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Group B cache' },
+  { key: 'atrium_agri_parcels_v2', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Group B cache' },
+  { key: 'atrium_agri_pointages_v2', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Group B cache' },
+  { key: 'atrium_agri_treatments_v2', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Group B cache' },
+  { key: 'atrium_agri_weighbridge_v2', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Group B cache' },
+  { key: 'atrium_agri_workers_v2', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Group B cache' },
+  { key: 'atrium_contractor_boq', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Group B cache' },
+  { key: 'atrium_contractor_concrete', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Group B cache' },
+  { key: 'atrium_contractor_dgps', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Group B cache' },
+  { key: 'atrium_contractor_equipment', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Group B cache' },
+  { key: 'atrium_contractor_logs', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Group B cache' },
+  { key: 'atrium_contractor_os', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Group B cache' },
+  { key: 'atrium_contractor_projects', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Group B cache' },
+  { key: 'atrium_contractor_subcontractors', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Group B cache' },
+  { key: 'atrium_garage_bays_v2', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Group B cache' },
+  { key: 'atrium_garage_fleets_v2', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Group B cache' },
+  { key: 'atrium_garage_invoices_v2', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Group B cache' },
+  { key: 'atrium_garage_orders_v2', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Group B cache' },
+  { key: 'atrium_garage_parts_v2', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Group B cache' },
+  { key: 'atrium_garage_vehicles_v2', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Group B cache' },
+  { key: 'atrium_legal_cash_receipts', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Group B cache' },
+  { key: 'atrium_legal_cpca_deadlines', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Group B cache' },
+  { key: 'atrium_legal_daily_closure', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Group B cache' },
+  { key: 'atrium_legal_entities', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Group B cache' },
+  { key: 'atrium_legal_escrow_accounts', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Group B cache' },
+  { key: 'atrium_legal_hearings', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Group B cache' },
+  { key: 'atrium_legal_matters', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Group B cache' },
+  { key: 'atrium_legal_notary_deeds', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Group B cache' },
+  { key: 'atrium_legal_scf_entries', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Group B cache' },
+  { key: 'atrium_legal_vault_v2', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Group B cache' },
+  { key: 'atrium_logistics_bags_v2', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Group B cache' },
+  { key: 'atrium_logistics_discharges_v2', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Group B cache' },
+  { key: 'atrium_logistics_manifests_v2', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Group B cache' },
+  { key: 'atrium_logistics_remittances_v2', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Group B cache' },
+  { key: 'atrium_logistics_shipments_v2', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Group B cache' },
+  { key: 'atrium_medical_appointments_v2', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Group B cache' },
+  { key: 'atrium_medical_cash_closures_v2', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Group B cache' },
+  { key: 'atrium_medical_certificates_v2', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Group B cache' },
+  { key: 'atrium_medical_chifa_v2', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Group B cache' },
+  { key: 'atrium_medical_consultations_v2', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Group B cache' },
+  { key: 'atrium_medical_consumables_v2', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Group B cache' },
+  { key: 'atrium_medical_bordereaux_v2', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Step 9 CHIFA bordereau batches synced to medical_chifa_bordereaux' },
+  { key: 'atrium_medical_doctor_configs_v2', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Group B cache' },
+  { key: 'atrium_medical_doctor_payouts_v2', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Step 9 doctor payouts synced to medical_doctor_payouts' },
+  { key: 'atrium_medical_emergency_v2', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Group B cache' },
+  { key: 'atrium_medical_labs_v2', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Group B cache' },
+  { key: 'atrium_medical_ngap_acts_v2', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Step 9 NGAP acts synced to medical_ngap_acts' },
+  { key: 'atrium_medical_patients_v2', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Group B cache' },
+  { key: 'atrium_medical_practitioners_v2', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Group B cache' },
+  { key: 'atrium_medical_prescriptions_v2', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Group B cache' },
+  { key: 'atrium_mfg_boms', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Group B cache' },
+  { key: 'atrium_mfg_orders', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Group B cache' },
+  { key: 'atrium_mfg_qc_records', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Group B cache' },
+  { key: 'atrium_mfg_raw_materials_v2', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Group B cache' },
+  { key: 'atrium_mfg_vouchers', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Group B cache' },
+  { key: 'atrium_mfg_alerts_v2', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Step 12 persistent manufacturing Andon & shopfloor alerts cache' },
+  { key: 'atrium_mfg_finished_goods_v2', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Step 12 manufacturing finished goods stock lots cache' },
+  { key: 'atrium_mfg_machines_v2', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Step 12 manufacturing work center machines cache' },
+  { key: 'atrium_mfg_maintenance_v2', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Step 12 manufacturing preventive maintenance cache' },
+  { key: 'atrium_mfg_session_logs_v2', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Step 12 workstation session logs & PPE/PIN cache' },
+  { key: 'atrium_mfg_cutting_plans_v2', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Step 12 textile/wood/aluminum/marble cutting optimizer cache' },
+  { key: 'atrium_realestate_buyers_v2', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Group B cache' },
+  { key: 'atrium_realestate_inspections_v2', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Group B cache' },
+  { key: 'atrium_realestate_leases_v2', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Group B cache' },
+  { key: 'atrium_realestate_mandates_v2', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Group B cache' },
+  { key: 'atrium_realestate_props_v2', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Group B cache' },
+  { key: 'atrium_realestate_quittances_v2', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Group B cache' },
+  { key: 'atrium_realestate_visits_v2', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Group B cache' },
+  { key: 'atrium_gym_class_enrollments_v1', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Step 5 class enrollment cache synced to gym_class_enrollments' },
+  { key: 'atrium_mfg_ncr_records_v1', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Step 5 non-conformance scrap log synced to mfg_ncr_records' },
+  { key: 'atrium_garage_closures_v1', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Step 5 garage register Z-closure records' },
+  { key: 'atrium_garage_suppliers_v1', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Step 10 auto_garage suppliers cache synced to garage_suppliers' },
+  { key: 'atrium_garage_pos_v1', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Step 10 auto_garage purchase orders cache synced to garage_purchase_orders' },
+  { key: 'atrium_garage_flat_rates_v1', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Step 10 auto_garage flat-rate labor catalog cache' },
+  { key: 'atrium_garage_time_logs_v1', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Step 10 auto_garage technician time logs cache' },
+  { key: 'atrium_garage_tech_commissions_v1', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Step 10 auto_garage technician commissions cache' },
+  { key: 'atrium_garage_claims_v1', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Step 10 auto_garage body-shop insurance claims cache' },
+  { key: 'atrium_garage_inspections_v1', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Step 10 auto_garage inspection center PV cache' },
+  { key: 'atrium_garage_detailing_v1', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Step 10 auto_garage detailing packages cache' },
+  { key: 'atrium_garage_tire_storage_v1', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Step 10 auto_garage tire hotel storage cache' },
+  { key: 'atrium_realestate_sales_v2', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Step 11 real_estate sales pipeline deals cache synced to re_sales' },
+  { key: 'atrium_realestate_maintenance_v2', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Step 11 real_estate maintenance tickets cache synced to re_maintenance_tickets' },
+  { key: 'atrium_realestate_owner_ledger_v2', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Step 11 real_estate owner ledger cache synced to re_owner_ledger' },
+  { key: 'atrium_realestate_syndic_buildings_v2', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Step 11 real_estate syndic buildings cache' },
+  { key: 'atrium_realestate_syndic_calls_v2', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Step 11 real_estate syndic fund calls cache' },
+  { key: 'atrium_realestate_syndic_assemblies_v2', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Step 11 real_estate syndic assemblies cache' },
+  { key: 'atrium_realestate_dev_programs_v2', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Step 11 real_estate VEFA development programs cache' },
+  { key: 'atrium_realestate_dev_lots_v2', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Step 11 real_estate VEFA lots cache' },
+  { key: 'atrium_realestate_student_beds_v2', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Step 11 real_estate student housing beds cache' },
+  { key: 'atrium_realestate_vacation_stays_v2', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Step 11 real_estate vacation stays cache' },
+  { key: 'atrium_legal_time_entries_v2', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Step 13 legal billable time entries cache synced to legal_time_entries' },
+  { key: 'atrium_legal_fee_invoices_v2', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Step 13 legal fee invoices cache synced to legal_invoices' },
+  { key: 'atrium_legal_holidays_v2', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Step 13 legal judicial/religious holiday calendar cache' },
+  { key: 'atrium_legal_doc_templates_v2', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Step 13 legal document templates cache' },
+  { key: 'atrium_legal_bailiff_acts_v2', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Step 13 legal bailiff acts cache synced to legal_bailiff_acts' },
+  { key: 'atrium_legal_arbitration_v2', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Step 13 legal arbitration timelines cache synced to legal_arbitration_timelines' },
+  { key: 'atrium_legal_client_ledgers_v2', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Step 13 legal multi-client accounting G50/Liasse ledgers cache' },
+  { key: 'atrium_logistics_settled_ids_v2', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Step 14 logistics settled parcel IDs persisted across sessions' },
+  { key: 'atrium_logistics_events_v2', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Step 14 logistics parcel tracking events and recipient notifications cache' },
+  { key: 'atrium_logistics_pods_v2', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Step 14 logistics delivery proof-of-delivery signatures and GPS logs cache' },
+  { key: 'atrium_logistics_driver_payouts_v2', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Step 14 logistics driver payout sheets cache synced to logistics_driver_payouts' },
+  { key: 'atrium_logistics_vehicle_logs_v2', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Step 14 logistics fleet fuel and maintenance logs cache synced to logistics_vehicle_logs' },
+  { key: 'atrium_logistics_merchant_invoices_v2', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Step 14 logistics merchant fee invoices cache synced to logistics_merchant_fee_invoices' },
+  { key: 'atrium_logistics_integrations_v2', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Step 14 logistics e-commerce webhook integrations cache synced to logistics_carrier_integrations' },
+  { key: 'atrium_logistics_freight_waybills_v2', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Step 14 freight waybill cache synced to logistics_freight_waybills' },
+  { key: 'atrium_logistics_moving_quotes_v2', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Step 14 moving & relocation quotes cache synced to logistics_moving_quotes' },
+  { key: 'atrium_logistics_cold_chain_v2', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Step 14 cold chain temperature logs cache synced to logistics_cold_chain_logs' },
+  { key: 'atrium_logistics_customs_v2', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Step 14 customs brokerage D10 dossiers cache synced to logistics_customs_dossiers' },
+  { key: 'atrium_logistics_towing_v2', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Step 14 roadside towing dispatches cache synced to logistics_towing_dispatches' },
+  { key: 'atrium_logistics_local_seq_v1', scope: 'vertical_cache', preserveOnCacheReset: true, notes: 'Step 14 deterministic sequential counter fallback for offline logistics numbering' },
+  { key: 'atrium_contractor_avenants_v2', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Step 15 BTP avenants / change orders cache synced to btp_avenants' },
+  { key: 'atrium_contractor_tenders_v2', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Step 15 BTP tenders & price studies cache synced to btp_tenders' },
+  { key: 'atrium_contractor_guarantees_v2', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Step 15 BTP bank guarantees cache synced to btp_bank_guarantees' },
+  { key: 'atrium_contractor_requisitions_v2', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Step 15 BTP material requisitions & site stock cache synced to btp_material_requisitions' },
+  { key: 'atrium_contractor_materials_v2', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Step 15 BTP site stock materials cache synced to btp_materials' },
+  { key: 'atrium_contractor_sub_statements_v2', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Step 15 BTP subcontractor payment statements cache synced to btp_subcontract_claims' },
+  { key: 'atrium_contractor_worker_payroll_v2', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Step 15 BTP daily worker payrolls cache synced to btp_daily_worker_payrolls' },
+  { key: 'atrium_contractor_planning_v2', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Step 15 BTP planning milestones & progress photos cache synced to btp_planning_tasks' },
+  { key: 'atrium_contractor_incidents_v2', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Step 15 BTP HSE safety incidents cache synced to btp_safety_incidents' },
+  { key: 'atrium_contractor_cacobatph_v2', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Step 15 BTP CACOBATPH weather dossiers cache synced to btp_cacobatph_dossiers' },
+  { key: 'atrium_contractor_quick_quotes_v2', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Step 15 BTP electrical/plumbing quick quotes & interventions cache synced to btp_quick_quotes' },
+  { key: 'atrium_agri_cold_storage_v2', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Step 16 cold storage chambers cache synced to agri_cold_storage' },
+  { key: 'atrium_agri_stock_items_v2', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Step 16 farm inputs inventory (seed, fertilizer, feed, fuel) cache synced to agri_stock_items' },
+  { key: 'atrium_agri_stock_movements_v2', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Step 16 input consumption & stock movement ledger cache synced to agri_stock_movements' },
+  { key: 'atrium_agri_herd_health_v2', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Step 16 herd health & vaccination calendar cache synced to agri_herd_health_events' },
+  { key: 'atrium_agri_irrigation_schedules_v2', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Step 16 irrigation scheduling & ANRH borehole logs synced to agri_irrigation_schedules' },
+  { key: 'atrium_agri_trade_batches_v2', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Step 16 multi-trade farming batches (poultry, sheep/goat, beekeeping, olive, nursery, packing) synced to agri_trade_batches' },
+  { key: 'atrium_agri_trade_mode_v2', scope: 'ui_preference', preserveOnCacheReset: true, notes: 'Step 16 active farming trade mode selector' },
+  { key: 'atrium_autoid_hardware_profile_v1', scope: 'ui_preference', preserveOnCacheReset: true, notes: 'Auto-ID terminal scanner/NFC/label hardware profile settings' },
+  { key: 'atrium_autoid_lookup_index_v1', scope: 'offline_sync', preserveOnCacheReset: false, notes: 'Offline O(1) Auto-ID barcode/QR/NFC lookup cache' },
+  { key: 'atrium_scan_audit_local_v1', scope: 'offline_sync', preserveOnCacheReset: false, notes: 'Recent Auto-ID scan audit log buffer synced to scan_audit_events' },
+  { key: 'atrium_vertical_clients_v1', scope: 'vertical_cache', preserveOnCacheReset: false, notes: 'Unified offline cache for vertical client CRM directories synced to *_clients tables' },
+  { key: 'atrium_vertical_crm_smart_views_v1', scope: 'ui_preference', preserveOnCacheReset: true, notes: 'Saved Smart View filter presets per vertical client CRM directory' },
+  { key: 'atrium_tasks_cache_v1', scope: 'offline_sync', preserveOnCacheReset: false, notes: 'Cached tasks, checklists, comments, and automation safety rules' },
+  { key: 'atrium_task_filters_v1', scope: 'ui_preference', preserveOnCacheReset: true, notes: 'Saved team task filters per business workspace' },
+  { key: 'atrium_notifications_v1', scope: 'offline_sync', preserveOnCacheReset: false, notes: 'Unified notification inbox cache (in-app + delivery logs)' },
+  { key: 'atrium_notification_prefs_v1', scope: 'ui_preference', preserveOnCacheReset: true, notes: 'Per-staff notification kind and channel preferences' },
+  { key: 'atrium_websites_cache_v1', scope: 'offline_sync', preserveOnCacheReset: false, notes: 'Cached business website studio draft, published snapshot, and catalog items' },
+  { key: 'atrium_site_submissions_cache_v1', scope: 'offline_sync', preserveOnCacheReset: false, notes: 'Cached Fatora-grade website orders, bookings, and inquiries inbox' },
+  { key: 'atrium_pwa_install_dismissed_v1', scope: 'ui_preference', preserveOnCacheReset: true, notes: 'Dismissal timestamp for PWA install banner' },
+  { key: 'atrium_doc_numbering_counters_v1', scope: 'offline_sync', preserveOnCacheReset: false, notes: 'Local atomic sequence counters per business and document numbering series' },
+  { key: 'atrium_business_subtab_v1', scope: 'ui_preference', preserveOnCacheReset: true, notes: 'Active Mon Entreprise governance sub-tab selection in Settings' },
+  { key: 'atrium_search_recents_v1', scope: 'ui_preference', preserveOnCacheReset: true, notes: 'Per-business recent enterprise search selections' },
+  { key: 'atrium_guide_v1', scope: 'ui_preference', preserveOnCacheReset: true, notes: 'Prefix for canonical per-account/business/category/role onboarding guide completion keys (synced with user_preferences.preferences_json.guideState)' },
+];
+
+export const REGISTERED_LOCAL_STORAGE_KEYS = new Set(LOCAL_STORAGE_REGISTRY.map((e) => e.key));
+
+export function getLocalStorageItem(key: string): string | null {
+  try {
+    const ls = (globalThis as { localStorage?: Storage }).localStorage;
+    if (!ls || typeof ls.getItem !== 'function') return null;
+    return ls.getItem(key);
+  } catch {
+    return null;
+  }
+}
+
+export function setLocalStorageItem(key: string, value: string): void {
+  try {
+    if (!REGISTERED_LOCAL_STORAGE_KEYS.has(key)) return;
+    const ls = (globalThis as { localStorage?: Storage }).localStorage;
+    if (!ls || typeof ls.setItem !== 'function') return;
+    ls.setItem(key, value);
+  } catch {
+    // Ignore storage quota or SSR absence
+  }
+}

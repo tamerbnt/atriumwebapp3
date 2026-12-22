@@ -1,0 +1,16 @@
+node_modules
+dist
+server.js
+.git
+.github
+coverage
+dev-dist
+build
+verification
+supabase
+scripts
+*.log
+.env
+.env.*
+!.env.example
+.DS_Store

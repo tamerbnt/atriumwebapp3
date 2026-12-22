@@ -1,0 +1,125 @@
+.root {
+  --h: var(--seg-l-h, 40px);
+  --seg-inset: var(--seg-l-pad, 4px);
+  --r: var(--r-ctl, 12px);
+  --sq-stroke: var(--sq-stroke-ctl, rgba(23, 19, 15, 0.055));
+
+  position: relative;
+  display: inline-flex;
+  box-sizing: border-box;
+  isolation: isolate;
+  padding: var(--seg-inset);
+  border: 0;
+  border-radius: var(--r);
+  background: var(--chip);
+}
+
+.root[data-atr-size='sm'],
+:global(.ax-card) .root {
+  --h: var(--seg-m-h, 32px);
+  --seg-inset: var(--seg-m-pad, 2px);
+  --r: var(--r-ctl-sm, 10px);
+}
+
+:global([data-atrium-theme='dark']) .root,
+:global([data-theme='dark']) .root,
+:global(.dark) .root,
+:global([data-surface='dark']) .root {
+  background: var(--chip);
+  --sq-stroke: var(--sq-css-ctl, rgba(255, 255, 255, 0.135));
+}
+
+:global([data-surface='light']) .root {
+  background: var(--chip);
+  --sq-stroke: var(--line);
+}
+
+.bl {
+  position: absolute;
+  inset: var(--seg-inset, 4px);
+  z-index: 0;
+  border-radius: var(--r-thumb, 9px);
+  background: var(--pri);
+  clip-path: inset(0 100% 0 0);
+  transform: translateZ(0);
+  pointer-events: none;
+}
+
+.so {
+  position: relative;
+  z-index: 1;
+  appearance: none;
+  -webkit-appearance: none;
+  border: 0;
+  margin: 0;
+  background: transparent;
+  box-sizing: border-box;
+  height: calc(var(--h) - (var(--seg-inset, 4px) * 2));
+  padding: 0 var(--seg-px, 12px);
+  border-radius: var(--r-thumb, 9px);
+  color: var(--text-1, var(--atr-ink));
+  font: var(--t-label);
+  letter-spacing: var(--tr-13);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--seg-badge-gap, 6px);
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.root[data-atr-size='sm'] .so,
+:global(.ax-card) .so {
+  font: var(--t-small);
+  letter-spacing: var(--tr-12);
+}
+
+.so[aria-checked='true'] {
+  color: var(--on-pri);
+  font-weight: 500;
+}
+
+.so svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ic {
+  padding: 0 var(--s2, 8px);
+}
+
+.so:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.so:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.root:not([data-live]) .so[aria-checked='true'] {
+  background: var(--pri);
+  color: var(--on-pri);
+}
+
+@media (forced-colors: active) {
+  .bl {
+    display: none;
+  }
+  .so[aria-checked='true'] {
+    background: Highlight;
+    color: HighlightText;
+    forced-color-adjust: none;
+  }
+}

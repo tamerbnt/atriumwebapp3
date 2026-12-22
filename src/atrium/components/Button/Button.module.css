@@ -1,0 +1,260 @@
+.root {
+  --h: var(--atr-h, var(--btn-h, 40px));
+  --r: var(--r-ctl, 12px);
+
+  position: relative;
+  overflow: hidden;
+  appearance: none;
+  -webkit-appearance: none;
+  box-sizing: border-box;
+  height: var(--h);
+  margin: 0;
+  padding: 0 var(--btn-px, 16px);
+  border: 1px solid transparent;
+  border-radius: var(--r);
+  background: var(--b);
+  color: var(--ob);
+  font: var(--t-btn);
+  letter-spacing: var(--tr-13);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--btn-icon-gap, 8px);
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.root[data-sq]:not([data-sq='none']) {
+  --sq-b-inset: -1px;
+  overflow: visible;
+}
+
+.root[data-atr-size='sm'] {
+  --h: var(--btn-sm-h, 32px);
+  padding: 0 var(--btn-sm-px, 12px);
+  gap: var(--btn-sm-gap, 6px);
+  font: var(--t-small);
+  letter-spacing: var(--tr-12);
+}
+
+/* the liquid: a circle that grows from the pointer, driven by the engine */
+.lq {
+  position: absolute;
+  inset: var(--sq-b-inset, 0px);
+  border-radius: inherit;
+  background: var(--q);
+  clip-path: circle(0px at 50% 50%);
+  pointer-events: none;
+}
+
+.tx {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: inherit;
+  pointer-events: none;
+}
+
+/* Icons: pass any inline SVG (Lucide works as is). Stroke style matches the brand sheets. */
+.root svg:not([data-sq-stroke]) {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.root:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.root:disabled,
+.root[aria-disabled='true'] {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* tones */
+.accent {
+  --b: var(--pri);
+  --ob: var(--on-pri);
+  --q: var(--pri-h);
+}
+.outline {
+  --b: transparent;
+  --ob: var(--btn-outline-fg);
+  --q: var(--btn-outline-hover);
+  border-color: var(--btn-outline-bdr);
+  --sq-stroke: var(--btn-outline-bdr);
+}
+.soft {
+  --b: var(--atr-soft);
+  --ob: var(--ink);
+  --q: var(--hover);
+  border-color: var(--line);
+  --sq-stroke: var(--line);
+}
+.root.ghost {
+  --b: transparent;
+  --ob: var(--muted);
+  --q: var(--hover);
+  border-color: transparent;
+  --sq-stroke: transparent;
+  transition: color 160ms ease, background-color 160ms ease;
+}
+.root.ghost:hover,
+.root.ghost:focus-visible {
+  --ob: var(--ink);
+}
+.success {
+  --b: var(--ok-bg);
+  --ob: var(--ok-fg);
+  --q: var(--atr-okq);
+}
+
+.root:is(:not([data-sq]), [data-sq='none']):is(.accent, .success) {
+  border-width: 0;
+  --sq-b-inset: 0px;
+}
+
+.icon {
+  width: var(--h);
+  padding: 0;
+}
+.capsule {
+  border-radius: 9999px;
+}
+
+/* ---- 60-120 FPS morph overlay (spinner + checkmark + circle ring) ---- */
+.root[data-atr-morph-active='true'] {
+  pointer-events: none;
+  cursor: default;
+  transition: background-color 180ms ease;
+}
+
+.root[data-atr-morph-phase='done'],
+.root[data-atr-morph-phase='confirmed'] {
+  background-color: var(--atr-ok, #096b40);
+}
+
+.morphOverlay {
+  position: absolute;
+  inset: var(--sq-b-inset, 0px);
+  border-radius: inherit;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 2;
+}
+
+.morphBg {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.morphRing {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--h);
+  height: var(--h);
+  transform: translate(-50%, -50%);
+  border-radius: 9999px;
+  border: 1.5px solid currentColor;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.morphIconSlot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 20px;
+  height: 20px;
+  margin-left: -10px;
+  margin-top: -10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.morphDoneTx {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  white-space: nowrap;
+  color: var(--on-pri, #ffffff);
+  font: inherit;
+  letter-spacing: inherit;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.morphDoneCheck {
+  width: 14px;
+  height: 14px;
+  display: block;
+  flex: none;
+}
+
+.root[data-atr-morph-phase='done'] .morphCheckSlot,
+.root[data-atr-morph-phase='confirmed'] .morphDoneTx {
+  color: var(--on-pri, #ffffff);
+}
+
+.morphSvg {
+  width: 18px;
+  height: 18px;
+  display: block;
+  flex: none;
+}
+
+/* ---- tier "off": no simulation, so plain CSS carries the feedback ---- */
+:global([data-atr-motion='off']) .root:hover .lq,
+:global([data-atr-motion='off']) .root:active .lq {
+  clip-path: circle(150% at 50% 50%);
+}
+:global([data-atr-motion='off']) .root:hover .lq {
+  opacity: 0.55;
+}
+:global([data-atr-motion='off']) .root:active .lq {
+  opacity: 1;
+}
+
+/* ---- Windows high contrast ---- */
+@media (forced-colors: active) {
+  .root {
+    border-color: ButtonText;
+  }
+  .lq {
+    display: none;
+  }
+  .root:disabled,
+  .root[aria-disabled='true'] {
+    opacity: 1;
+    color: GrayText;
+    border-color: GrayText;
+  }
+  .root:focus-visible {
+    outline-color: Highlight;
+  }
+}

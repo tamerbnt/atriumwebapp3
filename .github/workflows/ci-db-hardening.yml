@@ -1,0 +1,47 @@
+name: CI DB Hardening & Schema Parity
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  db-hardening-and-guards:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Verify forward migration ordering & squashed baseline
+        run: |
+          ls -1 supabase/migrations/*.sql | sort
+          echo "No rollback scripts present (squashed baseline)."
+          echo "Paired rollback scripts for forward hardening migrations:"
+          ls -1 supabase/rollbacks/*.down.sql | sort
+          if grep -iE '^\s*(BEGIN|COMMIT)\s*;' scripts/db/concurrent_indexes_prod.sql; then
+            echo "ERROR: concurrent_indexes_prod.sql must NOT wrap CREATE INDEX CONCURRENTLY in BEGIN/COMMIT."
+            exit 1
+          fi
+
+      - name: Run Phase 1 security & hygiene guards
+        run: |
+          npm run ci:guards:self-test
+          npm run ci:guards
+
+      - name: Run schema drift check
+        run: npm run ci:schema-drift
+
+      - name: Run static migration lint, TypeScript check & tests
+        run: |
+          npm run lint
+          npm run test
+          npx vitest run --maxWorkers=2 src/lib/supabase/__tests__/migrationsAndRollbacks.test.ts

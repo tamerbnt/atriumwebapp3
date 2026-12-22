@@ -1,0 +1,138 @@
+.root {
+  --tube: calc(var(--atr-h, 34px) * var(--sw-h-ratio, 0.78));
+  --w-ratio: var(--sw-w-ratio, 1.9);
+  --knob-ratio: var(--sw-knob-ratio, 0.72);
+  --pad-ratio: calc((1 - var(--knob-ratio)) * 0.5);
+  --off-x: calc(var(--tube) * var(--pad-ratio));
+  --on-x: calc(var(--tube) * (var(--w-ratio) - var(--pad-ratio) - var(--knob-ratio)));
+  --r: 9999px;
+
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  appearance: none;
+  -webkit-appearance: none;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  border-radius: var(--r);
+  cursor: pointer;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.root:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.root:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.track {
+  position: relative;
+  width: calc(var(--tube) * var(--w-ratio));
+  height: var(--tube);
+  overflow: hidden;
+  border-radius: var(--r);
+  background: var(--atr-sw-off-bg);
+  box-shadow:
+    var(--atr-sw-track-shadow),
+    inset 0 0 0 1px var(--atr-sw-off-border);
+  transition: filter var(--sw-transition-ms, 180ms) ease, box-shadow var(--sw-transition-ms, 180ms) ease;
+  pointer-events: none;
+}
+
+.root:hover:not(:disabled) .track {
+  filter: brightness(1.04);
+}
+
+.fill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--atr-sw-on-bg);
+  box-shadow: inset 0 0 0 1px var(--atr-sw-on-border);
+  transform-origin: left center;
+  opacity: 0;
+  transform: translate3d(0, 0, 0) scale3d(calc((var(--pad-ratio) + var(--knob-ratio) * 0.65) / var(--w-ratio)), 1, 1);
+  pointer-events: none;
+}
+
+:global([dir='rtl']) .fill {
+  transform-origin: right center;
+}
+
+.root[aria-checked='true'] .fill {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+}
+
+.knob {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: calc(var(--tube) * var(--knob-ratio));
+  height: calc(var(--tube) * var(--knob-ratio));
+  margin-top: calc(var(--tube) * var(--knob-ratio) * -0.5);
+  border-radius: var(--r);
+  background: var(--atr-sw-off-knob);
+  box-shadow: var(--atr-sw-knob-shadow);
+  transform: translate3d(var(--off-x), 0, 0);
+  pointer-events: none;
+}
+
+.root[aria-checked='true'] .knob {
+  transform: translate3d(var(--on-x), 0, 0);
+}
+
+:global([dir='rtl']) .root .knob {
+  transform: translate3d(var(--on-x), 0, 0);
+}
+
+:global([dir='rtl']) .root[aria-checked='true'] .knob {
+  transform: translate3d(var(--off-x), 0, 0);
+}
+
+.knobOn {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--atr-sw-on-knob);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.root[aria-checked='true'] .knobOn {
+  opacity: 1;
+}
+
+:global(html[data-atr-motion='off']) .root:active:not(:disabled) .track {
+  transform: scale3d(var(--sw-press-scale, 0.96), var(--sw-press-scale, 0.96), 1);
+}
+
+@media (forced-colors: active) {
+  .track {
+    border: 1px solid CanvasText;
+    background: Canvas;
+    box-shadow: none;
+  }
+  .fill {
+    background: Highlight;
+    box-shadow: none;
+    forced-color-adjust: none;
+  }
+  .knob {
+    background: ButtonText;
+    box-shadow: none;
+    forced-color-adjust: none;
+  }
+  .knobOn {
+    background: HighlightText;
+    forced-color-adjust: none;
+  }
+}

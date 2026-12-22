@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en" data-pal="default" data-theme="light" data-atrium-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#CF5A2E" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Atrium Management App" />
+    <title>Atrium Management App</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" sizes="any" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon-180.png" />
+    <meta name="description" content="Multi-tenant, multi-category business management platform with lifetime licensing and multi-facility support." />
+    <meta property="og:title" content="Atrium Management App" />
+    <meta property="og:description" content="Multi-tenant, multi-category business management platform with lifetime licensing and multi-facility support." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/fonts/AlloVariableFriendly.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/BarlowCondensed-Medium.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/BarlowCondensed-Bold.woff2" as="font" type="font/woff2" crossorigin>
+    <link
+      rel="preload"
+      as="image"
+      type="image/webp"
+      href="/assets/aistudio/chaos_archives.webp"
+      imagesrcset="/assets/aistudio/chaos_archives-480.webp 480w, /assets/aistudio/chaos_archives.webp 800w"
+      imagesizes="(max-width: 768px) 90vw, 42vw"
+      fetchpriority="high"
+    >
+    <script>
+      (function () {
+        try {
+          var p = localStorage.getItem('atrium_palette');
+          var pal =
+            p === 'calm' ||
+            p === 'color' ||
+            p === 'pro' ||
+            p === 'dune' ||
+            p === 'orchid' ||
+            p === 'cobalt' ||
+            p === 'mocha' ||
+            p === 'emerald' ||
+            p === 'signal' ||
+            p === 'glacier' ||
+            p === 'ruby' ||
+            p === 'spectrum' ||
+            p === 'aurora' ||
+            p === 'sunrise' ||
+            p === 'cotton' ||
+            p === 'mist' ||
+            p === 'peach' ||
+            p === 'default'
+              ? p
+              : 'default';
+          var m = localStorage.getItem('atrium_theme_mode');
+          var mode = m === 'light' || m === 'dark' || m === 'auto' ? m : 'auto';
+          var sysDark =
+            typeof window !== 'undefined' &&
+            typeof window.matchMedia === 'function' &&
+            window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var theme = mode === 'auto' ? (sysDark ? 'dark' : 'light') : mode;
+          var root = document.documentElement;
+          root.setAttribute('data-pal', pal);
+          root.setAttribute('data-theme', theme);
+          root.setAttribute('data-atrium-theme', theme);
+          root.setAttribute('data-mode', theme);
+          if (theme === 'dark') {
+            root.classList.add('dark');
+          } else {
+            root.classList.remove('dark');
+          }
+        } catch (err) {
+          console.warn('[boot-theme]', err);
+        }
+      })();
+    </script>
+    <script>
+      (function () {
+        try {
+          if (window.name !== 'atrium_oauth_popup') return;
+          var sp = new URLSearchParams(window.location.search || '');
+          var hashStr = window.location.hash ? window.location.hash.slice(1) : '';
+          var hp = new URLSearchParams(hashStr);
+          var code = sp.get('code') || hp.get('code') || '';
+          var error = sp.get('error') || hp.get('error') || '';
+          var errorDescription =
+            sp.get('error_description') || hp.get('error_description') || '';
+          var accessToken = hp.get('access_token') || '';
+          var refreshToken = hp.get('refresh_token') || '';
+          if (!code && !error && !accessToken) return;
+
+          window.__ATRIUM_OAUTH_POPUP_CLOSING__ = true;
+          var payload = {
+            type: 'atrium:oauth-popup-callback',
+            code: code || null,
+            error: error || null,
+            errorDescription: errorDescription || null,
+            accessToken: accessToken || null,
+            refreshToken: refreshToken || null,
+            ts: Date.now(),
+          };
+          try {
+            if (window.opener && !window.opener.closed) {
+              window.opener.postMessage(payload, window.location.origin);
+            }
+          } catch (_e) {
+            // Fall through to localStorage relay
+          }
+          try {
+            localStorage.setItem('atrium_oauth_popup_result', JSON.stringify(payload));
+          } catch (_e) {
+            // Ignore storage errors
+          }
+          try {
+            window.close();
+          } catch (_e) {
+            // Browser may block close if not script-opened
+          }
+        } catch (err) {
+          console.warn('[oauth-popup-callback]', err);
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+

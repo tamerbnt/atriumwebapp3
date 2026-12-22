@@ -1,0 +1,1115 @@
+/* ==========================================================================
+   Atrium Dashboard Component Library — Token-Aligned Chart Styles
+   ========================================================================== */
+
+:root {
+  --ax-sp: linear(
+    0,
+    0.04 3%,
+    0.15 7%,
+    0.58 18%,
+    0.85 26%,
+    1.03 36%,
+    1.06 42%,
+    1.04 51%,
+    0.99 66%,
+    1 86%,
+    1
+  );
+  --ax-sp2: cubic-bezier(0.34, 1.3, 0.64, 1);
+  --ax-sp-seg: cubic-bezier(0.34, 1.45, 0.64, 1);
+  --ax-sp-kpi: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.ax-scope,
+[data-atrium-theme='light'] .ax-card:not([data-surface='dark']) {
+  --ax-bg: var(--panel);
+  --ax-slab: var(--card);
+  --ax-bdr: var(--line);
+  --ax-on: var(--ink);
+  --ax-sub: var(--muted);
+  --ax-mut: var(--muted);
+  --ax-soft: var(--hover);
+  --ax-acc: var(--brand-text);
+  --ax-c1: var(--pri);
+  --ax-tc1: var(--on-pri);
+  --ax-c3: color-mix(in srgb, var(--pri) 42%, var(--card));
+  --ax-c4: var(--muted);
+  --ax-c5: color-mix(in srgb, var(--muted) 45%, var(--card));
+  --ax-c6: var(--pri-h);
+  --ax-ok: var(--ok-fg);
+  --ax-okbg: var(--ok-bg);
+  --ax-badbg: var(--atr-hl);
+  --ax-waffle-off: var(--sk1);
+  --ax-th: var(--card);
+  --ax-tick-off: var(--sk3);
+  --ax-es-fg: var(--ink);
+  --ax-es-bg: var(--card);
+  --ax-shadow-h: 0 12px 36px rgba(10, 10, 10, 0.07);
+  --ax-tip-bg: var(--tip-bg);
+  --ax-tip-on: var(--tip-fg);
+  --ax-tip-acc: var(--logo);
+  --ax-tip-ok: var(--ok-fg);
+  color-scheme: light;
+}
+
+[data-atrium-theme='dark'] .ax-card:not([data-surface='light']):not([data-surface='dark']),
+.dark .ax-card:not([data-surface='light']):not([data-surface='dark']),
+.ax-scope[data-atrium-theme='dark']:not([data-surface='light']),
+[data-atrium-theme='dark'] .ax-scope:not([data-surface='light']) {
+  --ax-bg: var(--panel);
+  --ax-slab: var(--card);
+  --ax-bdr: var(--line);
+  --ax-on: var(--ink);
+  --ax-sub: var(--muted);
+  --ax-mut: var(--muted);
+  --ax-soft: var(--hover);
+  --ax-acc: var(--brand-text);
+  --ax-c1: var(--pri);
+  --ax-tc1: var(--on-pri);
+  --ax-c3: color-mix(in srgb, var(--pri) 45%, var(--card));
+  --ax-c4: var(--muted);
+  --ax-c5: color-mix(in srgb, var(--muted) 45%, var(--card));
+  --ax-c6: var(--pri-h);
+  --ax-ok: var(--ok-fg);
+  --ax-okbg: var(--ok-bg);
+  --ax-badbg: var(--atr-hl);
+  --ax-waffle-off: var(--sk1);
+  --ax-th: var(--chip);
+  --ax-tick-off: var(--sk3);
+  --ax-es-fg: var(--ink);
+  --ax-es-bg: var(--card);
+  --ax-shadow-h: 0 14px 36px rgba(0, 0, 0, 0.45);
+  --ax-tip-bg: var(--tip-bg);
+  --ax-tip-on: var(--tip-fg);
+  --ax-tip-acc: var(--hero-base, var(--hero));
+  --ax-tip-ok: var(--ok-fg);
+  --atr-line: var(--line);
+  --atr-ink: var(--ink);
+  --atr-acc: var(--pri);
+  --atr-onacc: var(--on-pri);
+  --atr-acc-text: var(--brand-text);
+  color-scheme: dark;
+}
+
+.ax-card[data-surface='dark'] {
+  --ax-bg: var(--hero-base, var(--hero));
+  --ax-slab: var(--hero-base, var(--hero));
+  --ax-bdr: var(--hero-line);
+  --ax-on: var(--hero-t);
+  --ax-sub: var(--hero-m);
+  --ax-mut: var(--hero-m);
+  --ax-soft: color-mix(in srgb, var(--hero-base, var(--hero)) 86%, #FFFFFF);
+  --ax-acc: var(--brand-on-dark, var(--logo));
+  --ax-c1: var(--brand-on-dark, var(--logo));
+  --ax-tc1: var(--hero-base, var(--hero));
+  --ax-c3: color-mix(in srgb, var(--brand-on-dark, var(--logo)) 45%, var(--hero-base, var(--hero)));
+  --ax-c4: var(--hero-m);
+  --ax-c5: color-mix(in srgb, var(--hero-m) 45%, var(--hero-base, var(--hero)));
+  --ax-c6: color-mix(in srgb, var(--brand-on-dark, var(--logo)) 85%, #FFFFFF);
+  --ax-ok: var(--ok-fg);
+  --ax-okbg: color-mix(in srgb, var(--hero-base, var(--hero)) 84%, #FFFFFF);
+  --ax-badbg: color-mix(in srgb, var(--brand-on-dark, var(--logo)) 18%, transparent);
+  --ax-waffle-off: color-mix(in srgb, var(--hero-base, var(--hero)) 82%, #FFFFFF);
+  --ax-th: color-mix(in srgb, var(--hero-base, var(--hero)) 86%, #FFFFFF);
+  --ax-tick-off: color-mix(in srgb, var(--hero-base, var(--hero)) 74%, #FFFFFF);
+  --ax-es-fg: var(--hero-t);
+  --ax-es-bg: var(--hero-base, var(--hero));
+  --ax-shadow-h: 0 14px 36px rgba(0, 0, 0, 0.45);
+  --ax-tip-bg: var(--tip-bg);
+  --ax-tip-on: var(--tip-fg);
+  --ax-tip-acc: var(--brand-on-dark, var(--logo));
+  --ax-tip-ok: var(--ok-fg);
+  --atr-line: var(--hero-line);
+  --atr-ink: var(--hero-t);
+  --atr-acc: var(--brand-on-dark, var(--logo));
+  --atr-onacc: var(--hero-base, var(--hero));
+  --atr-acc-text: var(--brand-on-dark, var(--logo));
+  color-scheme: dark;
+}
+
+.ax-card[data-surface='light'] {
+  --ax-bg: var(--panel);
+  --ax-slab: var(--card);
+  --ax-bdr: var(--line);
+  --ax-on: var(--ink);
+  --ax-sub: var(--muted);
+  --ax-mut: var(--muted);
+  --ax-soft: var(--hover);
+  --ax-acc: var(--brand-text);
+  --ax-c1: var(--pri);
+  --ax-tc1: var(--on-pri);
+  --ax-c3: color-mix(in srgb, var(--pri) 42%, var(--card));
+  --ax-c4: var(--muted);
+  --ax-c5: color-mix(in srgb, var(--muted) 45%, var(--card));
+  --ax-c6: var(--pri-h);
+  --ax-ok: var(--ok-fg);
+  --ax-okbg: var(--ok-bg);
+  --ax-badbg: var(--atr-hl);
+  --ax-waffle-off: var(--sk1);
+  --ax-th: var(--card);
+  --ax-tick-off: var(--sk3);
+  --ax-es-fg: var(--ink);
+  --ax-es-bg: var(--card);
+  --ax-shadow-h: 0 12px 36px rgba(10, 10, 10, 0.07);
+  --ax-tip-bg: var(--tip-bg);
+  --ax-tip-on: var(--tip-fg);
+  --ax-tip-acc: var(--logo);
+  --ax-tip-ok: var(--ok-fg);
+  --atr-line: var(--line);
+  --atr-ink: var(--ink);
+  --atr-acc: var(--pri);
+  --atr-onacc: var(--on-pri);
+  --atr-acc-text: var(--brand-text);
+  color-scheme: light;
+}
+
+/* ---------- Card Shell with Optical Trim ---------- */
+.ax-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--card-body-gap, 20px);
+  background: transparent;
+  color: var(--ax-on);
+  border: 0;
+  border-radius: var(--r-card, 16px);
+  padding: var(--card-pad, 20px);
+  box-sizing: border-box;
+  font-family: var(--font-ui, 'Allo', sans-serif);
+  container-type: inline-size;
+  contain: layout style;
+  box-shadow: 0 1px 2px rgba(23, 19, 15, 0.025), 0 6px 18px rgba(23, 19, 15, 0.045);
+  transition:
+    box-shadow 0.28s ease,
+    transform 0.36s var(--ax-sp-kpi);
+}
+
+[data-atrium-theme='dark'] .ax-card:not([data-surface='light']),
+.dark .ax-card:not([data-surface='light']),
+.ax-card[data-surface='dark'] {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.32);
+}
+
+@supports not (text-box-trim: trim-both) {
+  .ax-card {
+    padding-block: var(--card-pad-y-fallback, 16px);
+  }
+}
+
+.ax-card-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: var(--ax-slab);
+  --sq-stroke: var(--sq-stroke-card, transparent);
+}
+
+.ax-card > :not(.ax-card-bg) {
+  position: relative;
+  z-index: 1;
+  text-box-trim: trim-both;
+  text-box-edge: cap alphabetic;
+}
+
+.ax-card > .ax-head {
+  z-index: 2;
+}
+
+.ax-card:hover {
+  box-shadow: 0 6px 16px rgba(23, 19, 15, 0.06), 0 14px 28px rgba(23, 19, 15, 0.035);
+}
+
+[data-atrium-theme='dark'] .ax-card:not([data-surface='light']):hover,
+.dark .ax-card:not([data-surface='light']):hover,
+.ax-card[data-surface='dark']:hover {
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.48);
+}
+
+.ax-card[data-kpi='true']:hover {
+  transform: translate3d(0, -3px, 0);
+}
+
+.ax-card[data-surface='dark'] > .ax-card-bg {
+  background: var(--hero);
+  --sq-stroke: var(--sq-stroke-obsidian, url(#sq-spec-dark-card));
+}
+
+[data-atrium-theme='dark'] .ax-card:not([data-surface='light']) > .ax-card-bg,
+.dark .ax-card:not([data-surface='light']) > .ax-card-bg,
+.ax-card[data-surface='dark'][data-inline-dark='true'] > .ax-card-bg {
+  --sq-stroke: var(--sq-stroke-obsidian, url(#sq-spec-dark-card));
+}
+
+/* ---------- Scroll Reveal (Compositor Only) ---------- */
+.ax-reveal {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+  transition:
+    opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.54s var(--ax-sp2);
+}
+
+.ax-reveal[data-visible='true'] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* ---------- Card Header ---------- */
+.ax-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--s2, 8px) var(--s3, 12px);
+  min-width: 0;
+}
+
+.ax-head-actions {
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.ax-head-actions::-webkit-scrollbar {
+  display: none;
+}
+
+@container (max-width: 340px) {
+  .ax-head-actions {
+    width: 100%;
+    align-items: flex-start;
+  }
+  .ax-head-actions [role='radiogroup'] {
+    --atr-h: var(--seg-m-h, 32px);
+  }
+  .ax-head-actions [role='radio'] {
+    padding-inline: var(--s2, 8px);
+    font: var(--t-small);
+    letter-spacing: var(--tr-12);
+  }
+}
+
+/* Prevent global liquid button rules from overriding absolute chart elements */
+.ax-card button.ax-abs,
+.ax-card .ax-abs {
+  position: absolute !important;
+  overflow: visible;
+}
+
+.ax-card button.ax-tm-tile {
+  position: absolute !important;
+  overflow: hidden;
+}
+
+.ax-head-meta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--name-sub-gap, 2px);
+  min-width: 0;
+  flex: 1 1 160px;
+}
+
+.ax-title-row {
+  display: flex;
+  align-items: center;
+  gap: var(--s2, 8px);
+  min-width: 0;
+}
+
+.ax-title {
+  margin: 0;
+  font: var(--t-card);
+  letter-spacing: var(--tr-15);
+  text-wrap: balance;
+  color: var(--ax-on);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+[data-atrium-theme='dark'] .ax-card:not([data-surface='light']) .ax-title,
+.dark .ax-card:not([data-surface='light']) .ax-title,
+.ax-card[data-surface='dark'] .ax-title {
+  font-weight: 500;
+}
+
+.ax-sub {
+  margin: 0;
+  font: var(--t-cap);
+  letter-spacing: var(--tr-12);
+  color: var(--ax-sub);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ---------- Help "?" Trigger & Spring Blur Popover ---------- */
+.ax-help-wrap {
+  position: relative;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+}
+
+.ax-q {
+  position: relative;
+  width: var(--s5, 20px);
+  height: var(--s5, 20px);
+  border-radius: 999px;
+  border: 0;
+  background: var(--ax-soft);
+  color: var(--ax-sub);
+  font: var(--t-small);
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.ax-q::after {
+  content: '';
+  position: absolute;
+  inset: -12px;
+}
+
+.ax-q:hover,
+.ax-q[aria-expanded='true'] {
+  color: var(--ax-acc);
+  background: color-mix(in srgb, var(--ax-acc) 14%, transparent);
+}
+
+.ax-q:focus-visible {
+  outline: 2px solid var(--ax-acc);
+  outline-offset: 2px;
+}
+
+.ax-pop {
+  position: absolute;
+  top: calc(100% + var(--pop-offset, 8px));
+  left: 0;
+  z-index: 45;
+  width: min(240px, 70cqw);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  filter: drop-shadow(0 14px 28px rgba(0, 0, 0, 0.24));
+  opacity: 0;
+  transform: translate3d(0, 5px, 0) scale(0.95);
+  pointer-events: none;
+  transform-origin: top center;
+  transition:
+    opacity 0.09s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.3s var(--ax-sp2);
+}
+
+.ax-pop-box {
+  position: relative;
+  width: 100%;
+  padding: var(--pop-pad-y, 12px) var(--pop-pad-x, 16px);
+  border-radius: var(--r-ctl, 12px);
+  background: var(--ax-tip-bg);
+  color: var(--ax-tip-on);
+  --sq-stroke: var(--sq-stroke-pop, color-mix(in srgb, var(--ax-tip-on) 14%, transparent));
+  font: var(--t-cap);
+  letter-spacing: var(--tr-12);
+}
+
+.ax-pop::before {
+  content: '';
+  position: absolute;
+  z-index: 5;
+  top: -4px;
+  left: var(--ax-arrow-x, 10px);
+  width: var(--s2, 8px);
+  height: var(--s2, 8px);
+  background: var(--ax-tip-bg);
+  border-top: 1px solid color-mix(in srgb, var(--ax-tip-on) 14%, transparent);
+  border-left: 1px solid color-mix(in srgb, var(--ax-tip-on) 14%, transparent);
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.ax-pop[data-open='true'] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  pointer-events: auto;
+}
+
+.ax-card:has(.ax-pop[data-open='true']) {
+  z-index: 30;
+}
+
+/* ---------- Display Numbers (>= 40px, weight 700) & Tabular UI Figures ---------- */
+.ax-disp {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: var(--tr-display, 0.01em);
+  font-variant-numeric: tabular-nums;
+}
+
+.ax-big {
+  font: var(--t-kpi);
+}
+.ax-big-gauge {
+  font: var(--t-kpi);
+}
+.ax-big-donut {
+  font: var(--t-page);
+}
+.ax-big-plot {
+  font: var(--t-kpi-m);
+}
+.ax-big-mid {
+  font: var(--t-kpi-m);
+}
+.ax-big-hm {
+  font: var(--t-kpi-m);
+}
+
+.ax-mono {
+  font-family: var(--font-ui, 'Allo', sans-serif);
+  font-variant-numeric: tabular-nums;
+}
+
+.ax-nv {
+  font: var(--t-label);
+  font-weight: 600;
+  letter-spacing: var(--tr-13);
+  font-variant-numeric: tabular-nums;
+  color: var(--ax-on);
+}
+
+.ax-tk {
+  font: var(--t-small);
+  font-weight: 600;
+  letter-spacing: var(--tr-12);
+  font-variant-numeric: tabular-nums;
+  color: var(--ax-mut);
+}
+
+/* ---------- Interactive Filter Pills ---------- */
+.ax-leg-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--pill-gap, 6px);
+  height: var(--pill-h, 24px);
+  padding: 0 var(--pill-px, 10px);
+  border-radius: 9999px;
+  border: 0;
+  background: var(--ax-soft);
+  color: var(--ax-on);
+  font: var(--t-small);
+  letter-spacing: var(--tr-12);
+  cursor: pointer;
+  transition:
+    opacity 0.16s ease,
+    background-color 0.18s ease;
+}
+
+.ax-leg-pill:hover {
+  background: color-mix(in srgb, var(--ax-on) 10%, transparent);
+}
+
+.ax-leg-pill[aria-pressed='false'] {
+  opacity: 0.42;
+  text-decoration: line-through;
+}
+
+/* ---------- Semantic Delta & Achievement Chips ---------- */
+.ax-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s1, 4px);
+  height: var(--badge-h, 22px);
+  padding: 0 var(--badge-px, 6px);
+  border-radius: 9999px;
+  font: var(--t-small);
+  letter-spacing: var(--tr-12);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.ax-chip-ok {
+  color: var(--ax-ok);
+  background: var(--ax-okbg);
+}
+
+.ax-chip-bad {
+  color: var(--ax-acc);
+  background: var(--ax-badbg);
+}
+
+.ax-chip-neutral {
+  color: var(--ax-sub);
+  background: var(--ax-soft);
+}
+
+/* ---------- Segmented Pill Control (in-card 32px, inset 2px, thumb 28px) ---------- */
+.ax-seg {
+  position: relative;
+  display: inline-grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  align-items: center;
+  height: var(--seg-m-h, 32px);
+  padding: var(--seg-m-pad, 2px);
+  border-radius: var(--r-ctl-sm, 10px);
+  background: var(--ax-soft);
+  flex-shrink: 0;
+  box-sizing: border-box;
+}
+
+.ax-seg-th {
+  position: absolute;
+  top: var(--seg-m-pad, 2px);
+  bottom: var(--seg-m-pad, 2px);
+  inset-inline-start: var(--seg-m-pad, 2px);
+  border-radius: calc(var(--r-ctl-sm, 10px) - 2px);
+  background: var(--ax-th);
+  box-shadow: 0 1px 3px rgba(10, 10, 10, 0.12);
+  pointer-events: none;
+  transition: transform 0.36s var(--ax-sp-seg);
+}
+
+.ax-seg-btn {
+  position: relative;
+  z-index: 1;
+  border: 0;
+  background: transparent;
+  color: var(--ax-sub);
+  font: var(--t-small);
+  letter-spacing: var(--tr-12);
+  padding: 0 var(--seg-px, 12px);
+  height: calc(var(--seg-m-h, 32px) - (var(--seg-m-pad, 2px) * 2));
+  border-radius: calc(var(--r-ctl-sm, 10px) - 2px);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.18s ease;
+}
+
+.ax-seg-btn[aria-pressed='true'] {
+  color: var(--ax-on);
+}
+
+.ax-seg-btn:focus-visible {
+  outline: 2px solid var(--ax-acc);
+  outline-offset: 1px;
+}
+
+/* ---------- Rolling Digits (pa / pb alternating flip) ---------- */
+.ax-roll {
+  display: inline-flex;
+  align-items: baseline;
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-variant-numeric: tabular-nums;
+}
+
+.ax-roll-ch {
+  display: inline-block;
+  overflow: hidden;
+  line-height: 1.04;
+  white-space: pre;
+}
+
+.ax-roll-in {
+  display: inline-block;
+}
+
+@keyframes ax-roll-pa {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 42%, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes ax-roll-pb {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 42%, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.ax-roll-in[data-phase='a'] {
+  animation: ax-roll-pa 0.38s var(--ax-sp-seg) both;
+}
+
+.ax-roll-in[data-phase='b'] {
+  animation: ax-roll-pb 0.38s var(--ax-sp-seg) both;
+}
+
+/* ---------- Diagonal Hatched Strip (.es) ---------- */
+.ax-es {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--ax-es-fg) 0,
+    var(--ax-es-fg) 1.5px,
+    var(--ax-es-bg) 1.5px,
+    var(--ax-es-bg) 4.5px
+  );
+}
+
+/* ---------- High-Contrast Floating Data Rectangle (.ax-tip) ---------- */
+.ax-tip {
+  position: absolute;
+  z-index: 35;
+  pointer-events: none;
+  width: min(210px, 68cqw);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  filter: drop-shadow(0 12px 26px rgba(0, 0, 0, 0.24));
+  opacity: 0;
+  transform: translate3d(0, 4px, 0) scale(0.97);
+  transition:
+    left 0.14s cubic-bezier(0.22, 1, 0.36, 1),
+    right 0.14s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.14s ease,
+    transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ax-tip-box {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s1, 4px);
+  padding: var(--pop-pad-y, 12px) var(--pop-pad-x, 16px);
+  border-radius: var(--r-ctl, 12px);
+  background: var(--ax-tip-bg);
+  color: var(--ax-tip-on);
+  --sq-stroke: var(--sq-stroke-pop, color-mix(in srgb, var(--ax-tip-on) 14%, transparent));
+  font: var(--t-cap);
+  letter-spacing: var(--tr-12);
+  font-variant-numeric: tabular-nums;
+}
+
+.ax-tip[data-open='true'] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.ax-tip-hd {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s2, 8px);
+  padding-bottom: var(--s1, 4px);
+  border-bottom: 1px solid color-mix(in srgb, var(--ax-tip-on) 16%, transparent);
+}
+
+.ax-tip-lbl {
+  font: var(--t-small);
+  letter-spacing: var(--tr-12);
+  color: color-mix(in srgb, var(--ax-tip-on) 76%, transparent);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ax-tip-tot {
+  font: var(--t-small);
+  font-weight: 700;
+  letter-spacing: var(--tr-12);
+  font-variant-numeric: tabular-nums;
+  color: var(--ax-tip-on);
+  white-space: nowrap;
+}
+
+.ax-tip-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2, 8px);
+}
+
+.ax-tip-key {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--chart-swatch-gap, 6px);
+  min-width: 0;
+  color: color-mix(in srgb, var(--ax-tip-on) 84%, transparent);
+}
+
+.ax-tip-key > span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ax-tip-sw {
+  width: var(--chart-swatch, 8px);
+  height: var(--chart-swatch, 8px);
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.ax-tip-val {
+  font: var(--t-small);
+  font-weight: 700;
+  letter-spacing: var(--tr-12);
+  font-variant-numeric: tabular-nums;
+  color: var(--ax-tip-on);
+  white-space: nowrap;
+}
+
+/* ---------- Tight Spring Column Bounding Ring (.ax-ring) ---------- */
+.ax-ring {
+  position: absolute;
+  z-index: 25;
+  pointer-events: none;
+  border: 1.5px solid var(--ax-mut);
+  border-radius: var(--r-ctl-sm, 10px);
+  background: color-mix(in srgb, var(--ax-on) 4%, transparent);
+  opacity: 0;
+  transition:
+    left 0.14s cubic-bezier(0.22, 1, 0.36, 1),
+    top 0.14s cubic-bezier(0.22, 1, 0.36, 1),
+    width 0.14s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.14s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.14s ease;
+}
+
+.ax-ring[data-active='true'] {
+  opacity: 1;
+}
+
+/* ---------- Standardized Card States (Loading / Empty / Error) ---------- */
+.ax-emp {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s2, 8px);
+  min-height: var(--chart-h, 160px);
+  border: 1px dashed var(--ax-bdr);
+  border-radius: var(--r-empty, 12px);
+  padding: var(--empty-pad-y, 14px) var(--empty-pad-x, 16px);
+  text-align: center;
+  color: var(--ax-sub);
+  font: var(--t-body);
+  letter-spacing: var(--tr-13);
+}
+
+.ax-err {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s3, 12px);
+  min-height: var(--chart-h, 160px);
+  border: 1px solid color-mix(in srgb, var(--ax-acc) 35%, var(--ax-bdr));
+  background: var(--ax-badbg);
+  border-radius: var(--r-card, 16px);
+  padding: var(--card-pad, 20px);
+  text-align: center;
+  color: var(--ax-on);
+  font: var(--t-body);
+  letter-spacing: var(--tr-13);
+}
+
+.ax-retry {
+  border: 1px solid var(--ax-acc);
+  background: transparent;
+  color: var(--ax-acc);
+  border-radius: var(--r-ctl-sm, 10px);
+  height: var(--btn-sm-h, 32px);
+  padding: 0 var(--btn-sm-px, 12px);
+  font: var(--t-small);
+  letter-spacing: var(--tr-12);
+  cursor: pointer;
+}
+
+.ax-retry:hover {
+  background: var(--pri);
+  border-color: var(--pri);
+  color: var(--on-pri);
+}
+
+.ax-skel-block {
+  border-radius: var(--r-ctl-sm, 10px);
+  background: linear-gradient(
+    90deg,
+    var(--ax-soft) 0%,
+    color-mix(in srgb, var(--ax-on) 12%, transparent) 50%,
+    var(--ax-soft) 100%
+  );
+  background-size: 200% 100%;
+  animation: ax-shimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes ax-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* ---------- Interactive Focus Ring on Chart Plot Elements ---------- */
+.ax-plot-focus:focus-visible {
+  outline: 2px solid var(--ax-acc);
+  outline-offset: 2px;
+  border-radius: var(--r-ctl-sm, 10px);
+}
+
+/* ---------- Compositor Scale Entry & Graph Motion Utilities ---------- */
+@keyframes ax-grow-y {
+  0% {
+    opacity: 0.22;
+    transform: scaleY(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+
+@keyframes ax-grow-x {
+  0% {
+    opacity: 0.25;
+    transform: scaleX(0);
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes ax-draw-path {
+  0% {
+    stroke-dashoffset: 100;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes ax-fade-in {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes ax-pop-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.78);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes ax-donut-draw {
+  0% {
+    stroke-dasharray: 0 100;
+  }
+}
+
+.ax-bar-y {
+  transform-origin: bottom center;
+  transition: transform 0.56s var(--ax-sp2), opacity 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ax-bar-x {
+  transform-origin: left center;
+  transition: transform 0.58s var(--ax-sp2), opacity 0.2s ease, background-color 0.2s ease;
+}
+
+[dir='rtl'] .ax-bar-x {
+  transform-origin: right center;
+}
+
+[dir='rtl'] .ax-card svg {
+  direction: ltr;
+}
+
+[dir='rtl'] .ax-card svg text {
+  unicode-bidi: plaintext;
+  letter-spacing: 0 !important;
+}
+
+.ax-card[data-visible='false'] .ax-bar-x {
+  transform: scaleX(0) !important;
+}
+
+.ax-card[data-visible='false'] .ax-bar-y {
+  transform: scaleY(0) !important;
+}
+
+.ax-card[data-visible='true'] .ax-col-enter {
+  transform-origin: bottom center;
+  animation: ax-grow-y 0.66s var(--ax-sp2) var(--ax-delay, 0ms) both;
+}
+
+.ax-card[data-visible='true'] .ax-col-neg-enter {
+  transform-origin: top center;
+  animation: ax-grow-y 0.56s var(--ax-sp2) var(--ax-delay, 0ms) both;
+}
+
+.ax-card[data-visible='true'] .ax-line-draw {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 0;
+  animation: ax-draw-path 0.86s cubic-bezier(0.22, 1, 0.36, 1) var(--ax-delay, 0ms) both;
+}
+
+.ax-card[data-visible='true'] .ax-area-fade {
+  animation: ax-fade-in 0.62s ease var(--ax-delay, 120ms) both;
+}
+
+.ax-card[data-visible='true'] .ax-pop-item {
+  animation: ax-pop-in 0.54s var(--ax-sp2) var(--ax-delay, 0ms) both;
+}
+
+.ax-card[data-visible='true'] .ax-donut-arc {
+  animation: ax-donut-draw 0.72s var(--ax-sp2) var(--ax-delay, 0ms) both;
+}
+
+/* Treemap sibling dimming + crisp tile hover */
+.ax-tmw:hover .ax-tm-tile {
+  opacity: 0.68;
+}
+
+.ax-tmw .ax-tm-tile:hover,
+.ax-tmw .ax-tm-tile[data-active='true'] {
+  opacity: 1 !important;
+  transform: scale(0.985) !important;
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.48);
+}
+
+/* Crisp column ring indicator for histogram bins */
+.ax-col-ring {
+  position: absolute;
+  inset: -4px;
+  border-radius: var(--r-ctl-sm, 10px);
+  background: var(--ax-soft);
+  border: 1.5px solid color-mix(in srgb, var(--ax-acc) 55%, transparent);
+  pointer-events: none;
+  opacity: 0;
+  transform: scale3d(0.94, 0.98, 1);
+  transition: opacity 0.16s ease, transform 0.32s var(--ax-sp2);
+}
+
+.ax-col-ring[data-active='true'] {
+  opacity: 1;
+  transform: scale3d(1, 1, 1);
+}
+
+/* ---------- Container Queries ---------- */
+@container (max-width: 315px) {
+  .ax-hide-sm {
+    display: none !important;
+  }
+  .ax-row-stack {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: var(--s2, 8px) !important;
+  }
+  .ax-row-meta-sm {
+    justify-content: space-between !important;
+  }
+}
+
+@container (max-width: 340px) {
+  .ax-head {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .ax-head-actions {
+    align-items: flex-start !important;
+  }
+  .ax-head [role='radiogroup'] {
+    --atr-h: 32px !important;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+  .ax-card {
+    padding: var(--s4, 16px);
+  }
+}
+
+/* ---------- Reduced Motion Respect ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .ax-card,
+  .ax-reveal,
+  .ax-pop,
+  .ax-seg-th,
+  .ax-bar-y,
+  .ax-bar-x,
+  .ax-tip,
+  .ax-ring,
+  .ax-col-ring {
+    transition: none !important;
+  }
+  .ax-roll-in,
+  .ax-skel-block,
+  .ax-col-enter,
+  .ax-col-neg-enter,
+  .ax-line-draw,
+  .ax-area-fade,
+  .ax-pop-item,
+  .ax-donut-arc {
+    animation: none !important;
+  }
+  .ax-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .ax-card[data-kpi='true']:hover {
+    transform: none !important;
+  }
+}
+
+[data-atr-motion='off'] .ax-card,
+[data-atr-motion='off'] .ax-reveal,
+[data-atr-motion='off'] .ax-pop,
+[data-atr-motion='off'] .ax-seg-th,
+[data-atr-motion='off'] .ax-bar-y,
+[data-atr-motion='off'] .ax-bar-x,
+[data-atr-motion='off'] .ax-tip,
+[data-atr-motion='off'] .ax-ring,
+[data-atr-motion='off'] .ax-col-ring {
+  transition: none !important;
+}
+
+[data-atr-motion='off'] .ax-roll-in,
+[data-atr-motion='off'] .ax-skel-block,
+[data-atr-motion='off'] .ax-col-enter,
+[data-atr-motion='off'] .ax-col-neg-enter,
+[data-atr-motion='off'] .ax-line-draw,
+[data-atr-motion='off'] .ax-area-fade,
+[data-atr-motion='off'] .ax-pop-item,
+[data-atr-motion='off'] .ax-donut-arc {
+  animation: none !important;
+}
+
+[data-atr-motion='off'] .ax-reveal,
+[data-atr-motion='lite'] .ax-reveal {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+[data-atr-motion='off'] .ax-card[data-kpi='true']:hover {
+  transform: none !important;
+}

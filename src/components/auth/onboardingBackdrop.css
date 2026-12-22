@@ -1,0 +1,974 @@
+/* ========================================================================= */
+/* ATRIUM UNIFIED AUTH & ONBOARDING BACKDROP SYSTEM                          */
+/* Explicitly Light-Theme Architectural Canvas — 4 Live Concepts             */
+/*   A: daylight  — Architectural Daylight Canvas                            */
+/*   B: silk      — Luminous Silk OKLab WebGL Shader                         */
+/*   C: grid      — Swiss Drafting Grid & Aperture Mask                      */
+/*   D: fluted    — Fluted Daylight Skylight Glass                           */
+/* ========================================================================= */
+
+.onboarding-backdrop {
+  /* Default Explicit Light Tokens (Warm Alabaster) */
+  --ob-base: #F6F4F1;
+  --ob-secondary: #EFECE7;
+  --ob-mahogany: #EAE3DB;
+  --ob-ember: #C9461F;
+  --ob-terracotta: #C9461F;
+  --ob-orange: #C9461F;
+  --ob-hot: #B03B1B;
+  --ob-peach: #F2D7C8;
+  --ob-amber: #C9461F;
+  --ob-accent-text: #AB391A;
+  --ob-ok: #096B40;
+  --ob-ok-bg: #ECFDF5;
+  --ob-ok-bdr: rgba(9, 107, 64, 0.24);
+  --ob-danger: #A82214;
+  --ob-danger-bg: #FDE4DF;
+  --ob-danger-bdr: #F5BDB3;
+
+  /* Light Concept Glow Parameters (Warm default) */
+  --ob-wash-a: rgba(201, 70, 31, 0.055);
+  --ob-wash-b: rgba(214, 186, 164, 0.22);
+  --ob-wash-c: rgba(255, 255, 255, 0.72);
+  --ob-grid-line: rgba(23, 19, 15, 0.048);
+  --ob-grid-tick: rgba(23, 19, 15, 0.14);
+  --ob-flute-light: rgba(255, 255, 255, 0.70);
+  --ob-flute-dark: rgba(23, 19, 15, 0.042);
+
+  /* Architectural Fluted Ribs */
+  --ob-rib: 16px;
+  --ob-blur: 3px;
+  --ob-rib-opacity: 1;
+
+  /* Crisp Light Surface Card Tokens */
+  --ob-card-bg: #FFFFFF;
+  --ob-card-blur: 12px;
+  --ob-card-border: rgba(23, 19, 15, 0.09);
+  --ob-card-radius: var(--r-panel, 28px);
+  --ob-card-shadow: 0 2px 8px rgba(23, 19, 15, 0.03), 0 18px 46px -14px rgba(23, 19, 15, 0.08);
+
+  /* Subtle Inner Surface Boxes */
+  --ob-inner-bg: rgba(255, 255, 255, 0.76);
+  --ob-inner-bg-hover: #FFFFFF;
+  --ob-inner-border: rgba(23, 19, 15, 0.09);
+  --ob-inner-border-hover: rgba(23, 19, 15, 0.18);
+  --ob-inner-selected-bg: rgba(201, 70, 31, 0.065);
+  --ob-inner-selected-border: #C9461F;
+
+  /* Calibrated Light-Mode Ink Ramp (WCAG AA/AAA) */
+  --ob-text-heading: #17130F;
+  --ob-text-body: #2C2520;
+  --ob-text-muted: #5A5047;
+  --ob-text-dim: #6B6157;
+  --ob-divider: rgba(23, 19, 15, 0.09);
+
+  /* Brand overrides scoped inside light auth/onboarding */
+  --brand-on-dark: #AB391A;
+  --brand-text: #AB391A;
+  --pri: #C9461F;
+  --pri-h: #B03B1B;
+  --on-pri: #FFFFFF;
+
+  /* Viewport-Responsive Fluid Layout & Typography Scale */
+  --ob-gap: clamp(8px, 1.35dvh, 14px);
+  --ob-grid-gap: clamp(8px, 1.3dvh, 14px);
+  --ob-card-pad: clamp(10px, 1.5dvh, 15px);
+  --ob-title-size: clamp(36px, min(7vw, 7.6dvh), 64px);
+  --ob-title-lh: clamp(38px, min(7.2vw, 7.9dvh), 68px);
+
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  max-height: 100dvh;
+  overflow: hidden;
+  background-color: var(--ob-base);
+  color: var(--ob-text-body);
+  color-scheme: light;
+}
+
+/* Explicitly pin core light surface & ink tokens when nested inside a dark html root */
+.onboarding-backdrop--light,
+.i[data-atrium-theme="light"] {
+  --app: #F3EDE7;
+  --panel: #FBF8F5;
+  --card: #FFFFFF;
+  --chip: #EDE6E0;
+  --hover: #F5F1EC;
+  --line: rgba(23, 19, 15, 0.08);
+  --ink: #17130F;
+  --muted: #5A5047;
+  --text-1: #17130F;
+  --text-2: #5A5047;
+  --text-dark-1: #17130F;
+  --text-dark-2: #5A5047;
+  --atr-card: #FFFFFF;
+  --atr-elev: #FFFFFF;
+  --atr-pop: #FFFFFF;
+  --atr-soft: #EDE6E0;
+  --atr-ghost-hover: rgba(23, 19, 15, 0.055);
+  --atr-line: rgba(23, 19, 15, 0.08);
+  --atr-divider: rgba(23, 19, 15, 0.06);
+  --atr-hl: rgba(201, 70, 31, 0.11);
+  --atr-shadow-pop: 0 4px 12px rgba(23, 19, 15, 0.06), 0 18px 42px rgba(23, 19, 15, 0.12);
+  --sq-stroke-pop: rgba(23, 19, 15, 0.08);
+  --brand-on-dark: #AB391A;
+  --brand-text: #AB391A;
+  --pri: #C9461F;
+  --pri-h: #B03B1B;
+  --on-pri: #FFFFFF;
+  color: #17130F;
+  color-scheme: light;
+}
+
+.i[data-atrium-theme="light"] {
+  background: #FFFFFF;
+  color: #17130F;
+}
+
+.i[data-atrium-theme="light"] .r,
+.i[data-atrium-theme="light"] .n {
+  color: #17130F;
+}
+
+.i[data-atrium-theme="light"] .r small,
+.i[data-atrium-theme="light"] .n small {
+  color: #5A5047;
+}
+
+/* Cool Architectural Stone Tone Override */
+.onboarding-backdrop[data-ob-tone="cool"] {
+  --ob-base: #F5F7FA;
+  --ob-secondary: #ECEFF4;
+  --ob-mahogany: #E2E7EF;
+  --ob-peach: #DFD8D5;
+  --ob-wash-a: rgba(14, 26, 43, 0.045);
+  --ob-wash-b: rgba(196, 209, 226, 0.34);
+  --ob-wash-c: rgba(255, 255, 255, 0.78);
+  --ob-grid-line: rgba(14, 26, 43, 0.052);
+  --ob-grid-tick: rgba(14, 26, 43, 0.16);
+  --ob-flute-light: rgba(255, 255, 255, 0.76);
+  --ob-flute-dark: rgba(14, 26, 43, 0.048);
+  --ob-card-border: rgba(14, 26, 43, 0.09);
+  --ob-inner-border: rgba(14, 26, 43, 0.09);
+  --ob-inner-border-hover: rgba(14, 26, 43, 0.19);
+  --ob-divider: rgba(14, 26, 43, 0.09);
+  --ob-text-heading: #101620;
+  --ob-text-body: #25303F;
+  --ob-text-muted: #4A5568;
+  --ob-text-dim: #5B6678;
+}
+
+/* Preserved legacy dark variant support (only when explicitly requested) */
+.onboarding-backdrop--dark {
+  --ob-base: #050203;
+  --ob-secondary: #14110F;
+  --ob-card-bg: rgba(12, 10, 9, 0.72);
+  --ob-card-border: rgba(255, 255, 255, 0.08);
+  --ob-inner-bg: rgba(255, 255, 255, 0.035);
+  --ob-inner-border: rgba(255, 255, 255, 0.08);
+  --ob-text-heading: #FFF5EE;
+  --ob-text-body: #F0DACF;
+  --ob-text-muted: #D9BEB0;
+  --ob-text-dim: #BFA395;
+  --ob-amber: #FF8F63;
+  --brand-on-dark: #FF8F63;
+  color-scheme: dark;
+}
+
+.onboarding-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--ob-title-size);
+  line-height: var(--ob-title-lh);
+  letter-spacing: var(--tr-display, 0.01em);
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+[dir="rtl"] .onboarding-title {
+  font-family: 'Cairo', var(--font-display);
+  font-weight: 700;
+  font-size: clamp(28px, min(5.8vw, 6dvh), 50px);
+  letter-spacing: normal;
+  line-height: 1.24;
+  text-transform: none;
+}
+
+.onboarding-auth-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(32px, min(3.8vw, 5.2dvh), 46px);
+  line-height: 1.06;
+  letter-spacing: 0.015em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+[dir="rtl"] .onboarding-auth-title {
+  font-family: 'Cairo', var(--font-display);
+  font-weight: 700;
+  font-size: clamp(26px, min(3.4vw, 4.4dvh), 38px);
+  letter-spacing: normal;
+  line-height: 1.26;
+  text-transform: none;
+}
+
+@media (max-height: 740px) {
+  .onboarding-backdrop {
+    --ob-gap: clamp(6px, 1.05dvh, 12px);
+    --ob-grid-gap: clamp(6px, 1.05dvh, 12px);
+    --ob-card-pad: clamp(8px, 1.25dvh, 13px);
+    --ob-title-size: clamp(32px, min(6.2vw, 6.8dvh), 54px);
+    --ob-title-lh: clamp(34px, min(6.4vw, 7.1dvh), 58px);
+  }
+}
+
+@media (max-height: 630px) {
+  .onboarding-backdrop {
+    --ob-gap: 5px;
+    --ob-grid-gap: 6px;
+    --ob-card-pad: 7px;
+    --ob-title-size: clamp(28px, min(5.2vw, 5.8dvh), 44px);
+    --ob-title-lh: clamp(30px, min(5.4vw, 6dvh), 48px);
+  }
+}
+
+/* Layer 1: Solid Base Anchor (Strictly Contained) */
+.onboarding-layer-base {
+  position: absolute;
+  inset: 0;
+  background-color: var(--ob-base);
+  z-index: 0;
+  pointer-events: none;
+  contain: strict;
+  transition: background-color 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Shared Concept Layer Wrapper */
+.onboarding-layer-concept {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+  transition: transform 0.52s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.35s ease;
+  will-change: transform, opacity;
+}
+
+/* ========================================================================= */
+/* CONCEPT A: ARCHITECTURAL DAYLIGHT CANVAS                                  */
+/* Clean alabaster surface with soft directional morning skylight            */
+/* ========================================================================= */
+.onboarding-layer-daylight {
+  background:
+    radial-gradient(ellipse 72% 62% at 14% 8%, var(--ob-wash-c) 0%, transparent 66%),
+    radial-gradient(ellipse 68% 60% at 92% 96%, var(--ob-wash-b) 0%, transparent 64%),
+    radial-gradient(ellipse 48% 46% at 6% 92%, var(--ob-wash-a) 0%, transparent 60%),
+    linear-gradient(155deg, #FFFFFF 0%, var(--ob-base) 54%, var(--ob-secondary) 100%);
+}
+
+.onboarding-backdrop[data-stage="flow"] .onboarding-layer-daylight {
+  background:
+    radial-gradient(ellipse 70% 58% at 50% 0%, var(--ob-wash-c) 0%, transparent 66%),
+    radial-gradient(ellipse 62% 52% at 92% 94%, var(--ob-wash-b) 0%, transparent 60%),
+    radial-gradient(ellipse 52% 48% at 8% 92%, var(--ob-wash-a) 0%, transparent 58%),
+    linear-gradient(180deg, #FFFFFF 0%, var(--ob-base) 52%, var(--ob-secondary) 100%);
+}
+
+.onboarding-backdrop[dir="rtl"] .onboarding-layer-daylight {
+  background:
+    radial-gradient(ellipse 72% 62% at 86% 8%, var(--ob-wash-c) 0%, transparent 66%),
+    radial-gradient(ellipse 68% 60% at 8% 96%, var(--ob-wash-b) 0%, transparent 64%),
+    radial-gradient(ellipse 48% 46% at 94% 92%, var(--ob-wash-a) 0%, transparent 60%),
+    linear-gradient(205deg, #FFFFFF 0%, var(--ob-base) 54%, var(--ob-secondary) 100%);
+}
+
+/* ========================================================================= */
+/* CONCEPT B: LUMINOUS SILK SHADER (WebGL OKLab Daylight Canvas)             */
+/* ========================================================================= */
+.onboarding-layer-thermal {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  display: block;
+  pointer-events: none;
+  background-size: 100% 100%;
+  transition: transform 0.52s cubic-bezier(0.76, 0, 0.24, 1);
+  transform-origin: center;
+  will-change: transform;
+}
+
+/* ========================================================================= */
+/* CONCEPT C: SWISS DRAFTING GRID & APERTURE MASK                            */
+/* Precision hairline coordinate grid radially cleared behind forms          */
+/* ========================================================================= */
+.onboarding-layer-grid-wash {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 68% 58% at 88% 8%, var(--ob-wash-b) 0%, transparent 68%),
+    radial-gradient(ellipse 52% 48% at 8% 96%, var(--ob-wash-a) 0%, transparent 62%),
+    linear-gradient(180deg, #FFFFFF 0%, var(--ob-base) 48%, var(--ob-secondary) 100%);
+}
+
+.onboarding-layer-grid-lines {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, var(--ob-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--ob-grid-line) 1px, transparent 1px);
+  background-size: 56px 56px;
+  background-position: center center;
+  -webkit-mask-image: radial-gradient(ellipse 64% 62% at 64% 50%, transparent 20%, rgba(0, 0, 0, 0.85) 74%, rgba(0, 0, 0, 0.35) 100%);
+  mask-image: radial-gradient(ellipse 64% 62% at 64% 50%, transparent 20%, rgba(0, 0, 0, 0.85) 74%, rgba(0, 0, 0, 0.35) 100%);
+}
+
+.onboarding-backdrop[data-stage="flow"] .onboarding-layer-grid-lines {
+  -webkit-mask-image: radial-gradient(ellipse 58% 60% at 50% 48%, transparent 26%, rgba(0, 0, 0, 0.88) 76%, rgba(0, 0, 0, 0.38) 100%);
+  mask-image: radial-gradient(ellipse 58% 60% at 50% 48%, transparent 26%, rgba(0, 0, 0, 0.88) 76%, rgba(0, 0, 0, 0.38) 100%);
+}
+
+.onboarding-backdrop[dir="rtl"][data-stage="auth"] .onboarding-layer-grid-lines {
+  -webkit-mask-image: radial-gradient(ellipse 64% 62% at 36% 50%, transparent 20%, rgba(0, 0, 0, 0.85) 74%, rgba(0, 0, 0, 0.35) 100%);
+  mask-image: radial-gradient(ellipse 64% 62% at 36% 50%, transparent 20%, rgba(0, 0, 0, 0.85) 74%, rgba(0, 0, 0, 0.35) 100%);
+}
+
+.onboarding-layer-grid-ticks {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, var(--ob-grid-tick) 1px, transparent 1.25px);
+  background-size: 112px 112px;
+  background-position: center center;
+  -webkit-mask-image: radial-gradient(ellipse 66% 64% at 50% 50%, transparent 48%, rgba(0, 0, 0, 0.9) 92%);
+  mask-image: radial-gradient(ellipse 66% 64% at 50% 50%, transparent 48%, rgba(0, 0, 0, 0.9) 92%);
+}
+
+/* ========================================================================= */
+/* CONCEPT D: FLUTED DAYLIGHT GLASS (Atrium Skylight Facade)                 */
+/* Vertical translucent ribs diffusing soft warm-white daylight              */
+/* ========================================================================= */
+.onboarding-layer-fluted-wash {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 52% 72% at 0% 52%, var(--ob-wash-b) 0%, transparent 72%),
+    radial-gradient(ellipse 46% 66% at 100% 34%, var(--ob-peach) 0%, transparent 72%),
+    radial-gradient(ellipse 48% 48% at 12% 88%, var(--ob-wash-a) 0%, transparent 66%),
+    linear-gradient(180deg, #FFFFFF 0%, var(--ob-base) 56%, var(--ob-secondary) 100%);
+  opacity: 0.72;
+}
+
+.onboarding-backdrop[data-ob-tone="cool"] .onboarding-layer-fluted-wash {
+  background:
+    radial-gradient(ellipse 52% 72% at 0% 52%, rgba(190, 206, 226, 0.42) 0%, transparent 72%),
+    radial-gradient(ellipse 46% 66% at 100% 34%, rgba(214, 222, 234, 0.48) 0%, transparent 72%),
+    radial-gradient(ellipse 48% 48% at 12% 88%, rgba(201, 70, 31, 0.04) 0%, transparent 66%),
+    linear-gradient(180deg, #FFFFFF 0%, var(--ob-base) 56%, var(--ob-secondary) 100%);
+}
+
+.onboarding-layer-fluted-ribs {
+  position: absolute;
+  inset: 0;
+  opacity: var(--ob-rib-opacity, 1);
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--ob-flute-light) 0px,
+    rgba(255, 255, 255, 0.14) calc(var(--ob-rib, 16px) * 0.42),
+    var(--ob-flute-dark) calc(var(--ob-rib, 16px) * 0.92),
+    var(--ob-flute-light) var(--ob-rib, 16px)
+  );
+  -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.25) 26%, transparent 48%, transparent 52%, rgba(0, 0, 0, 0.25) 74%, rgba(0, 0, 0, 0.92) 100%);
+  mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.25) 26%, transparent 48%, transparent 52%, rgba(0, 0, 0, 0.25) 74%, rgba(0, 0, 0, 0.92) 100%);
+}
+
+.onboarding-backdrop[data-stage="auth"] .onboarding-layer-fluted-ribs {
+  -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.96) 0%, rgba(0, 0, 0, 0.56) 28%, rgba(0, 0, 0, 0.1) 52%, transparent 64%, rgba(0, 0, 0, 0.22) 86%, rgba(0, 0, 0, 0.65) 100%);
+  mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.96) 0%, rgba(0, 0, 0, 0.56) 28%, rgba(0, 0, 0, 0.1) 52%, transparent 64%, rgba(0, 0, 0, 0.22) 86%, rgba(0, 0, 0, 0.65) 100%);
+}
+
+.onboarding-backdrop[dir="rtl"][data-stage="auth"] .onboarding-layer-fluted-ribs {
+  -webkit-mask-image: linear-gradient(270deg, rgba(0, 0, 0, 0.96) 0%, rgba(0, 0, 0, 0.56) 28%, rgba(0, 0, 0, 0.1) 52%, transparent 64%, rgba(0, 0, 0, 0.22) 86%, rgba(0, 0, 0, 0.65) 100%);
+  mask-image: linear-gradient(270deg, rgba(0, 0, 0, 0.96) 0%, rgba(0, 0, 0, 0.56) 28%, rgba(0, 0, 0, 0.1) 52%, transparent 64%, rgba(0, 0, 0, 0.22) 86%, rgba(0, 0, 0, 0.65) 100%);
+}
+
+/* ========================================================================= */
+/* CONCEPT E: FLUTED FROSTED PRISM (4K OKLab Refracted Glass Shader)         */
+/* ========================================================================= */
+.onboarding-layer-prism {
+  background-color: var(--ob-base);
+  image-rendering: auto;
+  transform: translateZ(0);
+}
+
+/* ========================================================================= */
+/* CONCEPT F: FLUTED GLASS WAVE (44 Cylindrical Lens Ribs on #F5F3F2)        */
+/* ========================================================================= */
+.onboarding-layer-fluted-wave,
+.onboarding-layer-fluted-ref,
+.onboarding-layer-fluted-optical,
+.onboarding-layer-fluted-silk,
+.onboarding-layer-fluted-pro,
+.onboarding-layer-fluted-silk3 {
+  background-color: #F5F3F2;
+  image-rendering: auto;
+  transform: translateZ(0);
+  transition: transform 0.52s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.onboarding-backdrop[data-ob-concept="fluted_wave"],
+.onboarding-backdrop[data-ob-concept="fluted_ref"],
+.onboarding-backdrop[data-ob-concept="fluted_optical"],
+.onboarding-backdrop[data-ob-concept="fluted_silk"],
+.onboarding-backdrop[data-ob-concept="fluted_pro"],
+.onboarding-backdrop[data-ob-concept="fluted_silk3"] {
+  --ob-base: #F5F3F2;
+}
+
+/* Layer 3: Launch Tint Veil (Zero idle GPU cost; compositor-only fade during curtain entry) */
+.onboarding-layer-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  background-color: var(--ob-base);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.48s cubic-bezier(0.76, 0, 0.24, 1);
+  will-change: opacity;
+}
+
+.onboarding-backdrop[data-launching="true"] .onboarding-layer-thermal,
+.onboarding-backdrop[data-launching="true"] .onboarding-layer-concept {
+  transform: scale(1.03);
+}
+
+.onboarding-backdrop[data-ob-concept="fluted_wave"][data-launching="true"] .onboarding-layer-fluted-wave,
+.onboarding-backdrop[data-ob-concept="fluted_ref"][data-launching="true"] .onboarding-layer-fluted-ref,
+.onboarding-backdrop[data-ob-concept="fluted_optical"][data-launching="true"] .onboarding-layer-fluted-optical,
+.onboarding-backdrop[data-ob-concept="fluted_silk"][data-launching="true"] .onboarding-layer-fluted-silk,
+.onboarding-backdrop[data-ob-concept="fluted_pro"][data-launching="true"] .onboarding-layer-fluted-pro,
+.onboarding-backdrop[data-ob-concept="fluted_silk3"][data-launching="true"] .onboarding-layer-fluted-silk3 {
+  transform: scale(1.045);
+}
+
+.onboarding-backdrop[data-launching="true"] .onboarding-layer-veil {
+  opacity: 0.56;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .onboarding-layer-thermal,
+  .onboarding-layer-concept,
+  .onboarding-layer-veil {
+    transition: none;
+  }
+  .onboarding-backdrop[data-launching="true"] .onboarding-layer-thermal,
+  .onboarding-backdrop[data-launching="true"] .onboarding-layer-concept {
+    transform: none;
+  }
+}
+
+html[data-atr-motion="off"] .onboarding-layer-thermal,
+html[data-atr-motion="off"] .onboarding-layer-concept,
+html[data-atr-motion="off"] .onboarding-layer-veil {
+  transition: none;
+}
+
+html[data-atr-motion="off"] .onboarding-backdrop[data-launching="true"] .onboarding-layer-thermal,
+html[data-atr-motion="off"] .onboarding-backdrop[data-launching="true"] .onboarding-layer-concept {
+  transform: none;
+}
+
+/* Foreground Content Canvas */
+.onboarding-backdrop-content {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Surface Card System */
+.onboarding-glass-card {
+  background: var(--ob-card-bg);
+  border: 1px solid var(--ob-card-border);
+  border-radius: var(--ob-card-radius);
+  box-shadow: var(--ob-card-shadow);
+}
+
+/* Showcase Card Fluted Bezel (Concept 4: Reeded Skylight Frame) */
+.showcase-fluted-bezel {
+  background-color: rgba(255, 255, 255, 0.34);
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.78) 0px,
+      rgba(255, 255, 255, 0.14) 5px,
+      rgba(23, 19, 15, 0.055) 11px,
+      rgba(255, 255, 255, 0.78) 12px
+    ),
+    linear-gradient(155deg, rgba(255, 255, 255, 0.56) 0%, rgba(242, 215, 200, 0.24) 100%);
+  -webkit-backdrop-filter: blur(18px) saturate(1.18);
+  backdrop-filter: blur(18px) saturate(1.18);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    inset 0 -1px 0 rgba(23, 19, 15, 0.06),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.58);
+}
+
+/* Scoped LabelInput Light Contrast Overrides in Onboarding Backdrop */
+.onboarding-backdrop--light .lbi-label {
+  color: var(--ob-text-muted) !important;
+  font-weight: 500;
+}
+.onboarding-backdrop--light .lbi[data-focus="true"] .lbi-label {
+  color: var(--ob-accent-text) !important;
+  text-shadow: none;
+}
+.onboarding-backdrop--light .lbi-ring path {
+  stroke: rgba(23, 19, 15, 0.14) !important;
+}
+.onboarding-backdrop--light .lbi[data-focus="true"] .lbi-ring path {
+  stroke: var(--ob-orange) !important;
+  filter: none;
+}
+.onboarding-backdrop--light .lbi-field {
+  color: var(--ob-text-heading) !important;
+}
+.onboarding-backdrop--light .lbi-field::placeholder {
+  color: var(--ob-text-dim) !important;
+}
+.onboarding-backdrop--light .lbi-field:-webkit-autofill,
+.onboarding-backdrop--light .lbi-field:-webkit-autofill:hover,
+.onboarding-backdrop--light .lbi-field:-webkit-autofill:focus,
+.onboarding-backdrop--light .lbi-field:autofill,
+.onboarding-backdrop--light .lbi-field:autofill:hover,
+.onboarding-backdrop--light .lbi-field:autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px #FFFFFF inset !important;
+  box-shadow: 0 0 0 1000px #FFFFFF inset !important;
+  -webkit-text-fill-color: #17130F !important;
+  caret-color: #17130F !important;
+}
+.onboarding-backdrop--light .lbi-box {
+  background: transparent !important;
+}
+.onboarding-backdrop--light .lbi-bg {
+  background: rgba(255, 255, 255, 0.92) !important;
+}
+
+/* Legacy Dark Variant LabelInput Overrides */
+.onboarding-backdrop--dark .lbi-label {
+  color: var(--ob-text-body) !important;
+  font-weight: 500;
+}
+.onboarding-backdrop--dark .lbi[data-focus="true"] .lbi-label {
+  color: var(--ob-hot) !important;
+  text-shadow: 0 0 12px rgba(255, 138, 76, 0.45);
+}
+.onboarding-backdrop--dark .lbi-ring path {
+  stroke: rgba(232, 98, 44, 0.28) !important;
+}
+.onboarding-backdrop--dark .lbi[data-focus="true"] .lbi-ring path {
+  stroke: var(--ob-orange) !important;
+  filter: drop-shadow(0 0 6px rgba(232, 98, 44, 0.5));
+}
+.onboarding-backdrop--dark .lbi-field {
+  color: var(--ob-text-heading) !important;
+}
+.onboarding-backdrop--dark .lbi-field:-webkit-autofill,
+.onboarding-backdrop--dark .lbi-field:-webkit-autofill:hover,
+.onboarding-backdrop--dark .lbi-field:-webkit-autofill:focus,
+.onboarding-backdrop--dark .lbi-field:autofill,
+.onboarding-backdrop--dark .lbi-field:autofill:hover,
+.onboarding-backdrop--dark .lbi-field:autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px #1C1714 inset !important;
+  box-shadow: 0 0 0 1000px #1C1714 inset !important;
+  -webkit-text-fill-color: var(--ob-text-heading, #FFFFFF) !important;
+}
+.onboarding-backdrop--dark .lbi-box {
+  background: transparent !important;
+}
+.onboarding-backdrop--dark .lbi-bg {
+  background: rgba(20, 17, 15, 0.45) !important;
+}
+
+/* ========================================================================= */
+/* GPU-COMPOSITED CASCADE REVEAL (60-120FPS CARDS & TYPOGRAPHY)              */
+/* ========================================================================= */
+@keyframes obCascadeReveal {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, var(--cascade-y, 28px), 0) scale3d(var(--cascade-scale, 0.962), var(--cascade-scale, 0.962), 1);
+  }
+  52% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+  }
+}
+
+.onb-cascade-item {
+  animation: obCascadeReveal var(--cascade-dur, 540ms) cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation-delay: calc(var(--cascade-idx, 0) * var(--cascade-step, 42ms) + var(--cascade-base, 0ms));
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  will-change: transform, opacity;
+  contain: layout style;
+}
+
+.onb-cascade-text {
+  --cascade-y: 22px;
+  --cascade-scale: 0.985;
+  --cascade-dur: 500ms;
+}
+
+/* ========================================================================= */
+/* 2026 GPU-COMPOSITED 2-PHASE ATRIUM MARK ASSEMBLY & RADIAL SPECULAR SWEEP  */
+/* Strictly transform + opacity only — zero CPU SVG filters (60–120fps lock) */
+/* ========================================================================= */
+@keyframes atrPetalAssemble {
+  0% {
+    opacity: 0;
+    transform: translate3d(var(--atr-px, 0px), var(--atr-py, 0px), 0) scale3d(0.9, 0.9, 1);
+  }
+  70% {
+    opacity: 1;
+    transform: translate3d(calc(var(--atr-px, 0px) * -0.06), calc(var(--atr-py, 0px) * -0.06), 0) scale3d(1.015, 1.015, 1);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+  }
+}
+
+@keyframes atrDiamondIgnite {
+  0% {
+    opacity: 0;
+    transform: scale3d(0.5, 0.5, 1) rotate(-45deg);
+  }
+  65% {
+    opacity: 1;
+    transform: scale3d(1.09, 1.09, 1) rotate(3deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale3d(1, 1, 1) rotate(0deg);
+  }
+}
+
+@keyframes atrPetalSpecularSweep {
+  0% {
+    opacity: 0;
+    transform: translate3d(-40px, 0, 0);
+  }
+  12% {
+    opacity: 0.94;
+  }
+  30% {
+    opacity: 1;
+  }
+  44% {
+    opacity: 0;
+    transform: translate3d(420px, 0, 0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(420px, 0, 0);
+  }
+}
+
+@keyframes atrPetalEmberWash {
+  0%, 100% {
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.55;
+  }
+  46% {
+    opacity: 0;
+  }
+}
+
+@keyframes atrPetalRimGlint {
+  0%, 100% {
+    opacity: 0.1;
+  }
+  20% {
+    opacity: 0.85;
+  }
+  46% {
+    opacity: 0.1;
+  }
+}
+
+@keyframes atrDiamondHeartbeat {
+  0%, 100% {
+    opacity: 0.9;
+    transform: scale3d(0.985, 0.985, 1);
+  }
+  18%, 35%, 52%, 69% {
+    opacity: 1;
+    transform: scale3d(1.055, 1.055, 1);
+  }
+  26%, 43%, 60%, 78% {
+    opacity: 0.93;
+    transform: scale3d(1, 1, 1);
+  }
+}
+
+@keyframes atrCoreAuraPulse {
+  0%, 100% {
+    opacity: 0.65;
+    transform: scale3d(0.94, 0.94, 1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale3d(1.08, 1.08, 1);
+  }
+}
+
+@keyframes atrLoaderOverlayIn {
+  0% {
+    opacity: 0;
+    transform: scale3d(0.985, 0.985, 1);
+  }
+  100% {
+    opacity: 1;
+    transform: scale3d(1, 1, 1);
+  }
+}
+
+@keyframes atrOnbBrandPetalIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(var(--atr-px, 0px), var(--atr-py, 0px), 0) scale3d(0.88, 0.88, 1);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+  }
+}
+
+@keyframes atrOnbBrandDiamondIn {
+  0% {
+    opacity: 0;
+    transform: scale3d(0.45, 0.45, 1) rotate(-45deg);
+  }
+  70% {
+    opacity: 1;
+    transform: scale3d(1.08, 1.08, 1) rotate(2deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale3d(1, 1, 1) rotate(0deg);
+  }
+}
+
+@keyframes atrOnbBrandDiamondBreath {
+  0%, 100% {
+    opacity: 0.92;
+    transform: scale3d(0.98, 0.98, 1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale3d(1.04, 1.04, 1);
+  }
+}
+
+@keyframes atrOnbBrandStepGlint {
+  0% {
+    opacity: 0.9;
+    transform: scale3d(0.85, 0.85, 1) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale3d(1.25, 1.25, 1) rotate(45deg);
+  }
+  100% {
+    opacity: 0;
+    transform: scale3d(1.5, 1.5, 1) rotate(90deg);
+  }
+}
+
+@keyframes obGreetingSparkleFloat {
+  0%, 100% {
+    opacity: 0.38;
+    transform: translate3d(0, 0, 0) scale3d(0.94, 0.94, 1);
+  }
+  50% {
+    opacity: 0.92;
+    transform: translate3d(0, -6px, 0) scale3d(1.06, 1.06, 1);
+  }
+}
+
+.atr-loader-overlay {
+  animation: atrLoaderOverlayIn 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+  contain: strict;
+}
+
+.atr-loader-aura {
+  will-change: transform, opacity;
+  animation: atrCoreAuraPulse var(--atr-sweep-dur, 1800ms) cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+.atr-loader-petal-assemble {
+  transform-origin: 0 0;
+  will-change: transform, opacity;
+  animation: atrPetalAssemble 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--atr-asm-delay, 0ms);
+}
+
+.atr-loader-beam {
+  will-change: transform, opacity;
+  transform: translate3d(-40px, 0, 0);
+  animation: atrPetalSpecularSweep var(--atr-sweep-dur, 1800ms) cubic-bezier(0.37, 0, 0.63, 1) infinite;
+  animation-delay: var(--atr-petal-delay, 0ms);
+}
+
+.atr-loader-wash {
+  will-change: opacity;
+  opacity: 0;
+  animation: atrPetalEmberWash var(--atr-sweep-dur, 1800ms) cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  animation-delay: var(--atr-petal-delay, 0ms);
+}
+
+.atr-loader-rim {
+  will-change: opacity;
+  opacity: 0.1;
+  animation: atrPetalRimGlint var(--atr-sweep-dur, 1800ms) cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  animation-delay: var(--atr-petal-delay, 0ms);
+}
+
+.atr-loader-diamond-wrap {
+  transform-origin: 0 0;
+  will-change: transform, opacity;
+  animation: atrDiamondIgnite 480ms cubic-bezier(0.22, 1, 0.36, 1) 80ms both;
+}
+
+.atr-loader-diamond {
+  transform-box: fill-box;
+  transform-origin: center;
+  will-change: transform, opacity;
+  animation: atrDiamondHeartbeat var(--atr-sweep-dur, 1800ms) cubic-bezier(0.45, 0, 0.55, 1) 420ms infinite;
+}
+
+.atr-onb-brand-petal {
+  transform-origin: 0 0;
+  will-change: transform, opacity;
+  animation: atrOnbBrandPetalIn 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--atr-asm-delay, 0ms);
+}
+
+.atr-onb-brand-diamond-in {
+  transform-origin: 0 0;
+  will-change: transform, opacity;
+  animation: atrOnbBrandDiamondIn 520ms cubic-bezier(0.22, 1, 0.36, 1) 120ms both;
+}
+
+.atr-onb-brand-diamond {
+  transform-box: fill-box;
+  transform-origin: center;
+  will-change: transform, opacity;
+  animation: atrOnbBrandDiamondBreath 4200ms cubic-bezier(0.45, 0, 0.55, 1) 640ms infinite;
+}
+
+.atr-onb-brand-step-glint {
+  transform-box: fill-box;
+  transform-origin: center;
+  will-change: transform, opacity;
+  animation: atrOnbBrandStepGlint 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ob-greeting-sparkle {
+  will-change: transform, opacity;
+  animation: obGreetingSparkleFloat 3400ms cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  animation-delay: var(--sparkle-delay, 0ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .onb-cascade-item,
+  .atr-loader-overlay,
+  .atr-loader-aura,
+  .atr-loader-petal-assemble,
+  .atr-loader-beam,
+  .atr-loader-wash,
+  .atr-loader-rim,
+  .atr-loader-diamond-wrap,
+  .atr-loader-diamond,
+  .atr-onb-brand-petal,
+  .atr-onb-brand-diamond-in,
+  .atr-onb-brand-diamond,
+  .atr-onb-brand-step-glint,
+  .ob-greeting-sparkle {
+    animation: none !important;
+  }
+  .onb-cascade-item,
+  .atr-loader-petal-assemble,
+  .atr-loader-diamond-wrap,
+  .atr-onb-brand-petal,
+  .atr-onb-brand-diamond-in {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .atr-loader-beam,
+  .atr-loader-wash,
+  .atr-onb-brand-step-glint {
+    opacity: 0 !important;
+  }
+  .atr-loader-rim {
+    opacity: 0.42 !important;
+  }
+}
+
+html[data-atr-motion="off"] .onb-cascade-item,
+html[data-atr-motion="off"] .atr-loader-overlay,
+html[data-atr-motion="off"] .atr-loader-aura,
+html[data-atr-motion="off"] .atr-loader-petal-assemble,
+html[data-atr-motion="off"] .atr-loader-beam,
+html[data-atr-motion="off"] .atr-loader-wash,
+html[data-atr-motion="off"] .atr-loader-rim,
+html[data-atr-motion="off"] .atr-loader-diamond-wrap,
+html[data-atr-motion="off"] .atr-loader-diamond,
+html[data-atr-motion="off"] .atr-onb-brand-petal,
+html[data-atr-motion="off"] .atr-onb-brand-diamond-in,
+html[data-atr-motion="off"] .atr-onb-brand-diamond,
+html[data-atr-motion="off"] .atr-onb-brand-step-glint,
+html[data-atr-motion="off"] .ob-greeting-sparkle {
+  animation: none !important;
+}
+
+html[data-atr-motion="off"] .onb-cascade-item,
+html[data-atr-motion="off"] .atr-loader-petal-assemble,
+html[data-atr-motion="off"] .atr-loader-diamond-wrap,
+html[data-atr-motion="off"] .atr-onb-brand-petal,
+html[data-atr-motion="off"] .atr-onb-brand-diamond-in {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+html[data-atr-motion="off"] .atr-loader-beam,
+html[data-atr-motion="off"] .atr-loader-wash,
+html[data-atr-motion="off"] .atr-onb-brand-step-glint {
+  opacity: 0 !important;
+}
+
+html[data-atr-motion="off"] .atr-loader-rim {
+  opacity: 0.42 !important;
+}
+
+/* Print/PDF Disablement: Strip decorative layers for clean printer output */
+@media print {
+  .onboarding-layer-thermal,
+  .onboarding-layer-concept {
+    display: none !important;
+  }
+  .onboarding-backdrop {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+  }
+}

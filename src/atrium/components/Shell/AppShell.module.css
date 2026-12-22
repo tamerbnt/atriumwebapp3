@@ -1,0 +1,255 @@
+.root {
+  --gap: var(--sb-to-content, 12px);
+  --bar-h: var(--top-h, 64px);
+  --r: var(--r-app, 24px);
+  --sb-w-cur: var(--sb-w, 64px);
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: var(--sb-w-cur) minmax(0, 1fr);
+  column-gap: var(--gap);
+  padding: var(--inset, 12px);
+  overflow: hidden;
+  isolation: isolate;
+  contain: style;
+  background: var(--atr-bg);
+  color: var(--text-1, var(--atr-ink));
+  font-family: var(--font-ui, inherit);
+}
+.root[data-theme='spectrum'],
+.root[data-theme='aurora'],
+.root[data-theme='sunrise'],
+.root[data-theme='cotton'],
+.root[data-theme='mist'],
+.root[data-theme='peach'] {
+  background: var(--app);
+}
+.root[data-theme='spectrum']::before,
+.root[data-theme='aurora']::before,
+.root[data-theme='sunrise']::before,
+.root[data-theme='cotton']::before,
+.root[data-theme='mist']::before,
+.root[data-theme='peach']::before {
+  content: "";
+  position: absolute;
+  inset: -12%;
+  z-index: -1;
+  background: var(--mesh);
+  pointer-events: none;
+}
+.root[data-theme='spectrum']::before,
+.root[data-theme='cotton']::before {
+  inset: 0;
+  animation: none;
+}
+.root[data-theme='aurora']::before,
+.root[data-theme='mist']::before {
+  animation: meshA 30s ease-in-out infinite alternate;
+  will-change: transform;
+}
+.root[data-theme='sunrise']::before,
+.root[data-theme='peach']::before {
+  animation: meshS 36s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@keyframes meshA {
+  from { transform: translate3d(-3%, -2%, 0) scale(1); }
+  to { transform: translate3d(3%, 2%, 0) scale(1.06); }
+}
+@keyframes meshS {
+  from { transform: translate3d(-3%, 2%, 0) rotate(-3deg) scale(1.02); }
+  to { transform: translate3d(3%, -2%, 0) rotate(3deg) scale(1.08); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .root[data-theme]::before {
+    animation: none;
+  }
+}
+:global(html[data-atr-motion='off']) .root[data-theme]::before {
+  animation: none;
+}
+.root[data-expanded] {
+  --sb-w-cur: var(--atr-rail-open, 236px);
+}
+.root[data-focus='true'] {
+  grid-template-columns: 0px minmax(0, 1fr);
+  column-gap: 0;
+}
+@media (max-width: 1023px) {
+  .root {
+    grid-template-columns: 0px minmax(0, 1fr);
+    column-gap: 0;
+  }
+}
+
+.side {
+  grid-column: 1;
+  min-height: 0;
+  height: 100%;
+  position: relative;
+  z-index: 45;
+}
+.root:not([data-settled]) .side {
+  will-change: transform, opacity;
+}
+.root[data-focus='true'] .side {
+  pointer-events: none;
+}
+.root[data-focus='true'][data-settled] .side {
+  visibility: hidden;
+  will-change: auto;
+}
+
+/* The content wrapper holds both the topbar slot and the main card */
+.content {
+  grid-column: 2;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-rows: var(--bar-h) minmax(0, 1fr);
+}
+/* hidden: the row collapses once, and the card's transform (BarBody) cancels the jump */
+.root[data-bar='hidden'] .content,
+.root[data-focus='true'] .content {
+  grid-template-rows: 0 minmax(0, 1fr);
+}
+
+.slot { grid-row: 1; position: relative; z-index: 10; }
+.barWrap {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: var(--bar-h);
+  border-radius: var(--atr-r-bar, 24px);
+  box-shadow: 0 1px 2px rgba(23, 19, 15, 0.03), 0 4px 12px rgba(23, 19, 15, 0.035);
+}
+.root:not([data-settled]) .barWrap {
+  will-change: transform;
+}
+:global([data-atrium-theme='dark']) .barWrap,
+:global([data-theme='dark']) .barWrap,
+:global(.dark) .barWrap {
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.36);
+}
+.bar {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--top-gap, 8px);
+  padding: var(--top-pad-y, 12px) var(--top-pad-x, 12px);
+  background: var(--atr-bar-bg, var(--panel, var(--atr-card)));
+  border: 0;
+  border-radius: var(--atr-r-bar, 24px);
+  --sq-stroke: var(--sq-stroke-app, var(--line));
+}
+:global([data-atrium-theme='dark']) .bar,
+:global([data-theme='dark']) .bar,
+:global(.dark) .bar {
+  background: var(--atr-bar-bg, var(--panel, var(--atr-card)));
+  --sq-stroke: var(--sq-stroke-app, url(#sq-spec-dark-app));
+}
+.root[data-bar='hidden'][data-settled] .barWrap,
+.root[data-focus='true'][data-settled] .barWrap {
+  visibility: hidden;
+  will-change: auto;
+}
+
+.mainFrame {
+  grid-row: 2;
+  min-width: 0;
+  min-height: 0;
+  position: relative;
+  margin-top: var(--top-to-container, 12px);
+  background: var(--atr-card);
+  border-radius: var(--r-app, 24px);
+  --sq-stroke: var(--sq-stroke-app, rgba(23, 19, 15, 0.06));
+  contain: layout style;
+  will-change: transform;
+}
+.root[data-theme='spectrum'] .bar,
+.root[data-theme='aurora'] .bar,
+.root[data-theme='sunrise'] .bar,
+.root[data-theme='cotton'] .bar,
+.root[data-theme='mist'] .bar,
+.root[data-theme='peach'] .bar,
+.root[data-theme='spectrum'] .mainFrame,
+.root[data-theme='aurora'] .mainFrame,
+.root[data-theme='sunrise'] .mainFrame,
+.root[data-theme='cotton'] .mainFrame,
+.root[data-theme='mist'] .mainFrame,
+.root[data-theme='peach'] .mainFrame {
+  background: var(--panel);
+  --sq-stroke: transparent;
+}
+.root[data-theme='cotton'][data-mode='light'] .barWrap,
+.root[data-theme='mist'][data-mode='light'] .barWrap,
+.root[data-theme='peach'][data-mode='light'] .barWrap,
+.root[data-theme='cotton'][data-mode='light'] .mainFrame,
+.root[data-theme='mist'][data-mode='light'] .mainFrame,
+.root[data-theme='peach'][data-mode='light'] .mainFrame {
+  box-shadow: 0 1px 2px rgba(30, 20, 70, 0.06), 0 10px 32px rgba(30, 20, 70, 0.07);
+}
+.root[data-theme='spectrum'][data-mode='dark'] .barWrap,
+.root[data-theme='aurora'][data-mode='dark'] .barWrap,
+.root[data-theme='sunrise'][data-mode='dark'] .barWrap,
+.root[data-theme='cotton'][data-mode='dark'] .barWrap,
+.root[data-theme='mist'][data-mode='dark'] .barWrap,
+.root[data-theme='peach'][data-mode='dark'] .barWrap,
+.root[data-theme='spectrum'][data-mode='dark'] .mainFrame,
+.root[data-theme='aurora'][data-mode='dark'] .mainFrame,
+.root[data-theme='sunrise'][data-mode='dark'] .mainFrame,
+.root[data-theme='cotton'][data-mode='dark'] .mainFrame,
+.root[data-theme='mist'][data-mode='dark'] .mainFrame,
+.root[data-theme='peach'][data-mode='dark'] .mainFrame {
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06), 0 10px 32px rgba(0, 0, 0, 0.35);
+}
+.mainInner {
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  overscroll-behavior: auto;
+  border-radius: var(--r-app, 24px);
+  /* scroll-behavior: smooth removed — it queues wheel ticks through the
+     browser's smoothing interpolator, making scroll feel floaty/lagging.
+     The AppleOverscrollProvider handles all rubber-band physics directly. */
+  -webkit-overflow-scrolling: touch;
+  outline: none;
+}
+
+.root[data-bar='hidden'] .mainFrame,
+.root[data-focus='true'] .mainFrame {
+  margin-top: 0;
+}
+.root[data-settled] .mainFrame { will-change: auto; }
+
+/* keyboard way back to a hidden bar: invisible until focused */
+.reveal {
+  position: absolute;
+  left: 50%;
+  top: var(--s2, 8px);
+  z-index: 30;
+  transform: translate(-50%, -200%);
+  padding: var(--s2, 8px) var(--s3, 12px);
+  border: 0;
+  border-radius: 999px;
+  background: var(--pri);
+  color: var(--on-pri);
+  font: var(--t-small);
+  letter-spacing: var(--tr-12);
+  cursor: pointer;
+}
+.reveal:focus-visible { transform: translate(-50%, 0); outline: 2px solid var(--ink); outline-offset: 2px; }
+
+.floatingOverlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+}

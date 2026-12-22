@@ -1,0 +1,151 @@
+/*
+ * Shared by Menu and Select. The panel is portalled to <body> and positioned with
+ * position: fixed, so it is never clipped by an overflow: hidden ancestor.
+ */
+.panel {
+  --h: var(--atr-h, 36px);
+  --r: var(--r-row, 12px);
+
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: var(--atr-z-popover, 10050);
+  box-sizing: border-box;
+  width: calc(var(--h) * 8);
+  min-width: var(--field-min, 200px);
+  max-height: min(70dvh, 480px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--s2, 8px);
+  background: var(--atr-pop, var(--atr-card));
+  color: var(--text-1, var(--atr-ink));
+  border: 0;
+  border-radius: var(--r-table, 20px);
+  box-shadow: var(--atr-shadow-pop);
+  --sq-stroke: var(--sq-stroke-pop, rgba(23, 19, 15, 0.055));
+  font: var(--t-body);
+  letter-spacing: var(--tr-13);
+  outline: none;
+  visibility: hidden;
+  clip-path: inset(0 0 100% 0);
+  transform-origin: top;
+}
+.panel[data-side='up'] {
+  transform-origin: bottom;
+  clip-path: inset(100% 0 0 0);
+}
+
+.panel svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* the blob that follows the pointer */
+.hl {
+  position: absolute;
+  left: var(--s2, 8px);
+  right: var(--s2, 8px);
+  top: 0;
+  height: 0;
+  border-radius: var(--r);
+  background: var(--atr-hl);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.header {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s1, 4px);
+  padding: var(--s2, 8px) var(--s3, 12px);
+}
+.header b {
+  font-weight: 600;
+}
+.header small {
+  display: block;
+  color: var(--text-2, var(--atr-mut));
+  font: var(--t-cap);
+  letter-spacing: var(--tr-12);
+}
+
+.hr {
+  height: 1px;
+  background: var(--atr-line);
+  margin: var(--s1, 4px) var(--s2, 8px);
+}
+
+.item {
+  position: relative;
+  appearance: none;
+  -webkit-appearance: none;
+  display: flex;
+  align-items: center;
+  gap: var(--s3, 12px);
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0;
+  text-align: start;
+  padding: var(--s2, 8px) var(--s3, 12px);
+  border: 0;
+  border-radius: var(--r);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.item:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+.item:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.item b {
+  display: block;
+  font-weight: 500;
+}
+.item small {
+  display: block;
+  color: var(--text-2, var(--atr-mut));
+  font: var(--t-cap);
+  letter-spacing: var(--tr-12);
+}
+.text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--name-sub-gap, 2px);
+}
+.danger {
+  color: var(--atr-danger);
+}
+
+/* the selected option in a Select: one of the logo's corner squares */
+.mark {
+  flex: none;
+  width: var(--s2, 8px);
+  height: var(--s2, 8px);
+  border-radius: 2px;
+  background: var(--atr-acc-text);
+}
+
+@media (forced-colors: active) {
+  .panel {
+    border-color: CanvasText;
+  }
+  .item:focus-visible,
+  .item[aria-selected='true'] {
+    outline: 2px solid Highlight;
+  }
+}

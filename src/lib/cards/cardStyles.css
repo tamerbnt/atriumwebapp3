@@ -1,0 +1,1126 @@
+/* Auto-extracted & scoped from Atrium QRCards design reference */
+.atrium-card-root .cd {
+  position:relative;width:296px;height:187px;border-radius:11px;overflow:hidden;box-sizing:border-box;color:var(--tx);--tb:var(--brand);--cq:var(--brand);--f:'Inter',sans-serif;font-family:'Inter',sans-serif;box-shadow:0 10px 24px rgba(0,0,0,.18)
+}
+.atrium-card-root .cd .bg, .atrium-card-root .cd .orn {
+  position:absolute;inset:0;width:100%;height:100%
+}
+.atrium-card-root .hd2 {
+  position:absolute;left:14px;top:14px;z-index:2;display:flex;align-items:center;gap:7px;max-width:166px
+}
+.atrium-card-root .lt2 {
+  width:26px;height:26px;flex:none;border-radius:6px;background:var(--tb);color:var(--bi);display:grid;place-items:center;overflow:hidden;font:700 11px 'Barlow Condensed',sans-serif;letter-spacing:.04em
+}
+.atrium-card-root .lt2 img {
+  display:none;width:100%;height:100%;object-fit:contain
+}
+.atrium-card-root[data-logo="1"] .lt2 {
+  background:#fff
+}
+.atrium-card-root[data-logo="1"] .lt2 img {
+  display:block
+}
+.atrium-card-root[data-logo="1"] .lt2 span {
+  display:none
+}
+.atrium-card-root .bn {
+  font-family:var(--f);font-size:11px;line-height:1.1;font-weight:700;color:var(--tx)
+}
+.atrium-card-root .qp {
+  position:absolute;right:14px;top:30px;width:96px;height:96px;z-index:2;border-radius:5px;background:#fff
+}
+.atrium-card-root .qp svg {
+  display:block;border-radius:5px
+}
+.atrium-card-root .qp i {
+  position:absolute;width:6px;height:6px;border-radius:1px;background:var(--cq)
+}
+.atrium-card-root .qp i:nth-of-type(1) { top:-3px; left:-3px; }
+.atrium-card-root .qp i:nth-of-type(2) { top:-3px; right:-3px; }
+.atrium-card-root .qp i:nth-of-type(3) { bottom:-3px; left:-3px; }
+.atrium-card-root .qp i:nth-of-type(4) { bottom:-3px; right:-3px; }
+.atrium-card-root .cl {
+  position:absolute;left:14px;bottom:28px;z-index:2;max-width:150px
+}
+.atrium-card-root .cl small {
+  display:block;font:500 6.5px 'JetBrains Mono',monospace;letter-spacing:.14em;opacity:.85
+}
+.atrium-card-root .cl b {
+  display:block;font:700 17px/1.05 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.02em;margin:2px 0
+}
+.atrium-card-root .cl span {
+  font:500 7px 'JetBrains Mono',monospace;opacity:.9
+}
+.atrium-card-root .by {
+  position:absolute;right:8px;bottom:7px;z-index:3;display:inline-flex;align-items:center;gap:4px;padding:2px 6px 2px 4px;border-radius:3px;background:#0A0A0A;color:#F4EDE6;font:600 6.5px 'Inter',sans-serif;letter-spacing:.02em
+}
+.atrium-card-root .by svg {
+  fill:#E8643F
+}
+.atrium-card-root[data-guides="1"] .cd::after {
+  content:'';position:absolute;inset:14px;z-index:9;border:1px dashed #E0127A;border-radius:3px;pointer-events:none
+}
+/* 01 roman */
+.atrium-card-root .k-roman {
+  --tx:#2A2318;--f:'Cinzel',serif;--cq:var(--bd)
+}
+.atrium-card-root .k-roman .bg {
+  background:radial-gradient(ellipse at 14% 18%,rgba(150,130,100,.2),transparent 42%),radial-gradient(ellipse at 88% 88%,rgba(150,130,100,.18),transparent 46%),repeating-linear-gradient(115deg,rgba(120,100,70,.06) 0 1px,transparent 1px 7px),#E7DFCA
+}
+.atrium-card-root .k-roman .bn {
+  letter-spacing:.08em;text-transform:uppercase;font-size:9.5px;font-weight:600
+}
+/* 02 byzantine */
+.atrium-card-root .k-byz {
+  --tx:#F3E2B3;--f:'Cinzel',serif;--cq:#D4AF37
+}
+.atrium-card-root .k-byz .bg {
+  background:linear-gradient(45deg,rgba(255,255,255,.055) 25%,transparent 25% 75%,rgba(255,255,255,.055) 75%) 0 0/8px 8px,linear-gradient(45deg,rgba(255,255,255,.055) 25%,transparent 25% 75%,rgba(255,255,255,.055) 75%) 4px 4px/8px 8px,radial-gradient(circle at 79% 42%,rgba(212,175,55,.35),transparent 48%),color-mix(in srgb,var(--brand) 38%,#0C0A08)
+}
+.atrium-card-root .k-byz .bn {
+  letter-spacing:.07em;text-transform:uppercase;font-size:9.5px
+}
+/* 03 gothic */
+.atrium-card-root .k-goth {
+  --tx:#EADFC8;--f:'UnifrakturCook',serif;--cq:#C9A24B
+}
+.atrium-card-root .k-goth .bg {
+  background:radial-gradient(ellipse at 20% 100%,color-mix(in srgb,var(--brand) 40%,transparent),transparent 55%),repeating-linear-gradient(90deg,rgba(255,255,255,.025) 0 1px,transparent 1px 6px),linear-gradient(#0E0C10,#16111B)
+}
+.atrium-card-root .k-goth .bn {
+  font-size:15px;font-weight:700;color:#E6C877
+}
+/* 04 renaissance */
+.atrium-card-root .k-ren {
+  --tx:#33260F;--f:'Cormorant Garamond',serif;--cq:#6E5530
+}
+.atrium-card-root .k-ren .bg {
+  background:radial-gradient(ellipse at center,transparent 52%,rgba(110,80,40,.3)),repeating-linear-gradient(0deg,rgba(110,80,40,.05) 0 1px,transparent 1px 4px),#EBDDBF
+}
+.atrium-card-root .k-ren .bn {
+  font-style:italic;font-size:15px
+}
+/* 05 baroque */
+.atrium-card-root .k-bar {
+  --tx:#F2E3C0;--f:'Playfair Display',serif;--cq:#E2C275
+}
+.atrium-card-root .k-bar .bg {
+  background:radial-gradient(ellipse at 79% 42%,color-mix(in srgb,var(--brand) 50%,#2a1011),transparent 60%),repeating-linear-gradient(45deg,rgba(255,255,255,.025) 0 1px,transparent 1px 5px),#140809
+}
+.atrium-card-root .k-bar .bn {
+  font-style:italic;font-size:12.5px;color:#E8CE8A
+}
+/* 06 neoclassical */
+.atrium-card-root .k-neo {
+  --tx:#1E2420;--f:'Bodoni Moda',serif;--cq:var(--bd)
+}
+.atrium-card-root .k-neo .bg {
+  background:repeating-radial-gradient(circle at 79% 42%,color-mix(in srgb,var(--bd) 45%,transparent) 0 .6px,transparent .6px 3.4px),repeating-radial-gradient(circle at 12% 92%,color-mix(in srgb,var(--bd) 30%,transparent) 0 .6px,transparent .6px 3.4px),repeating-linear-gradient(45deg,rgba(0,0,0,.035) 0 1px,transparent 1px 3px),#E6EAE0
+}
+.atrium-card-root .k-neo .bn {
+  text-transform:uppercase;letter-spacing:.06em;font-size:9.5px
+}
+/* 07 industrial */
+.atrium-card-root .k-ind {
+  --tx:#ECE9E3;--f:'Barlow Condensed',sans-serif;--cq:#8D9399
+}
+.atrium-card-root .k-ind .bg {
+  background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px),radial-gradient(circle at 20% 30%,rgba(255,255,255,.07),transparent 40%),radial-gradient(circle at 80% 80%,rgba(0,0,0,.35),transparent 50%),#3A3D41
+}
+.atrium-card-root .k-ind .bn {
+  text-transform:uppercase;font-weight:700;font-size:13px;letter-spacing:.06em
+}
+.atrium-card-root .k-ind .qp i {
+  border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.4)
+}
+.atrium-card-root .k-ind .hd2 {
+  top:17px
+}
+/* 08 blueprint */
+.atrium-card-root .k-bp {
+  --tx:#EAF2FF;--f:'JetBrains Mono',monospace;--cq:#fff
+}
+.atrium-card-root .k-bp .bg {
+  background:linear-gradient(rgba(255,255,255,.12) 1px,transparent 1px) 0 0/8px 8px,linear-gradient(90deg,rgba(255,255,255,.12) 1px,transparent 1px) 0 0/8px 8px,linear-gradient(rgba(255,255,255,.22) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,rgba(255,255,255,.22) 1px,transparent 1px) 0 0/40px 40px,#123C73
+}
+.atrium-card-root .k-bp .bn {
+  text-transform:uppercase;font-size:9px;font-weight:800;letter-spacing:.04em
+}
+.atrium-card-root .k-bp .cl {
+  bottom:52px
+}
+/* 09 art nouveau */
+.atrium-card-root .k-nou {
+  --tx:#2B2A1E;--f:'Marcellus',serif;--cq:var(--bd)
+}
+.atrium-card-root .k-nou .bg {
+  background:radial-gradient(ellipse at 20% 80%,rgba(255,255,255,.5),transparent 50%),repeating-linear-gradient(90deg,rgba(80,70,30,.04) 0 1px,transparent 1px 3px),#EAE5CE
+}
+.atrium-card-root .k-nou .bn {
+  font-size:12px;font-weight:400
+}
+.atrium-card-root .k-nou .cl {
+  background:rgba(234,229,206,.9);padding:3px 7px;border-radius:5px;left:14px;bottom:26px
+}
+/* 10 bauhaus */
+.atrium-card-root .k-bau {
+  --tx:#111;--f:'Josefin Sans',sans-serif;--cq:#111
+}
+.atrium-card-root .k-bau .bg {
+  background:radial-gradient(rgba(0,0,0,.06) 1px,transparent 1.2px) 0 0/5px 5px,#F0EBDD
+}
+.atrium-card-root .k-bau .bn {
+  text-transform:lowercase;font-size:14px;color:#111
+}
+.atrium-card-root .k-bau .hd2 {
+  left:22px
+}
+.atrium-card-root .k-bau .cl {
+  background:#fff;padding:5px 8px;left:22px;bottom:30px;border:1.5px solid #111
+}
+/* 11 art deco */
+.atrium-card-root .k-dec {
+  --tx:#E6CB86;--f:'Poiret One',sans-serif;--cq:#D9B75F
+}
+.atrium-card-root .k-dec .bg {
+  background:radial-gradient(ellipse at 50% 120%,color-mix(in srgb,var(--brand) 30%,#0a1411),#070C0B 70%)
+}
+.atrium-card-root .k-dec .bn {
+  text-transform:uppercase;letter-spacing:.16em;font-size:9.5px
+}
+.atrium-card-root .k-dec .hd2 {
+  left:20px
+}
+.atrium-card-root .k-dec .cl {
+  left:20px
+}
+/* 12 swiss flat */
+.atrium-card-root .k-sw {
+  --tx:#0A0A0A;--f:'Inter',sans-serif;--cq:var(--brand)
+}
+.atrium-card-root .k-sw .bg {
+  background:#F4F4F1
+}
+.atrium-card-root .k-sw .bn {
+  color:var(--bi);font-weight:700;letter-spacing:-.01em
+}
+.atrium-card-root .k-sw .lt2 {
+  background:var(--bi);color:var(--brand)
+}
+.atrium-card-root .k-sw .cl {
+  color:var(--bi);max-width:92px
+}
+.atrium-card-root .k-sw .cl b {
+  font-size:15px
+}
+.atrium-card-root .k-sw .hd2 {
+  flex-direction:column;align-items:flex-start;gap:5px;max-width:92px
+}
+/* 13 brutalism */
+.atrium-card-root .k-bru {
+  --tx:#0A0A0A;--f:'JetBrains Mono',monospace;--cq:#000
+}
+.atrium-card-root .k-bru .bg {
+  background:repeating-linear-gradient(0deg,rgba(0,0,0,.09) 0 1.5px,transparent 1.5px 46px),radial-gradient(circle at 30% 20%,rgba(255,255,255,.18),transparent 40%),radial-gradient(rgba(0,0,0,.14) 1px,transparent 1.4px) 0 0/4px 4px,#BEBAB2
+}
+.atrium-card-root .k-bru .bn {
+  background:#000;color:#fff;padding:3px 6px;font-weight:800;font-size:8.5px;text-transform:uppercase
+}
+.atrium-card-root .k-bru .qp {
+  outline:3px solid #000;box-shadow:5px 5px 0 #000
+}
+.atrium-card-root .k-bru .cl {
+  max-width:118px
+}
+/* 14 high-tech metal */
+.atrium-card-root .k-met {
+  --tx:#1B1E21;--f:'Chakra Petch',sans-serif;--cq:#6C737A;border-radius:0;clip-path:polygon(11px 0,calc(100% - 11px) 0,100% 11px,100% calc(100% - 11px),calc(100% - 11px) 100%,11px 100%,0 calc(100% - 11px),0 11px)
+}
+.atrium-card-root .k-met .bg {
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.14) 0 1px,rgba(0,0,0,.07) 1px 2px),linear-gradient(135deg,#8C949A,#DCE1E4 38%,#9BA2A8 62%,#CDD2D6)
+}
+.atrium-card-root .k-met .bn {
+  text-transform:uppercase;letter-spacing:.06em;font-size:11px;text-shadow:0 1px 0 rgba(255,255,255,.6)
+}
+.atrium-card-root .k-met .cl {
+  text-shadow:0 1px 0 rgba(255,255,255,.55)
+}
+.atrium-card-root .k-met .qp {
+  outline:2px solid #6C737A
+}
+.atrium-card-root .k-met .hd2 {
+  top:16px
+}
+/* 15 deconstructivism */
+.atrium-card-root .k-dc {
+  --tx:#0A0A0A;--f:'Bebas Neue',sans-serif;--cq:#0A0A0A
+}
+.atrium-card-root .k-dc .bg {
+  background:#EDEBE6
+}
+.atrium-card-root .k-dc .bn {
+  color:#fff;font-size:17px;letter-spacing:.04em;font-weight:400
+}
+.atrium-card-root .k-dc .cl {
+  background:#fff;padding:4px 8px;transform:rotate(-2deg);left:14px;bottom:36px;box-shadow:3px 3px 0 #0A0A0A
+}
+.atrium-card-root .k-dc .qp {
+  box-shadow:6px 6px 0 #0A0A0A
+}
+/* 16 futuristic */
+.atrium-card-root .k-fut {
+  --tx:#E8F6FF;--f:'Orbitron',sans-serif;--cq:var(--bl);border-radius:0;clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,16px 100%,0 calc(100% - 16px))
+}
+.atrium-card-root .k-fut .bg {
+  background:radial-gradient(ellipse at 79% 42%,color-mix(in srgb,var(--brand) 28%,transparent),transparent 55%),repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,transparent 1px 3px),linear-gradient(#05060D,#0A0B18)
+}
+.atrium-card-root .k-fut .bn {
+  text-transform:uppercase;letter-spacing:.14em;font-size:8.5px
+}
+.atrium-card-root .k-fut .qp {
+  box-shadow:0 0 0 1.5px var(--brand),0 0 14px color-mix(in srgb,var(--brand) 70%,transparent)
+}
+.atrium-card-root .k-fut .hd2 {
+  left:20px
+}
+.atrium-card-root .k-fut .cl {
+  left:20px
+}
+
+/* 01 egyptian */
+.atrium-card-root .k-egy {
+  --tx:#2B2113;--f:'Cinzel',serif;--cq:var(--bd)
+}
+.atrium-card-root .k-egy .bg {
+  background:repeating-linear-gradient(90deg,rgba(120,90,40,.05) 0 1px,transparent 1px 3px),radial-gradient(ellipse at 20% 10%,rgba(255,255,255,.35),transparent 50%),#E3D2A8
+}
+.atrium-card-root .k-egy .bn {
+  letter-spacing:.08em;text-transform:uppercase;font-size:9.5px;font-weight:700
+}
+.atrium-card-root .k-egy .hd2 {
+  top:23px
+}
+/* 02 zellige */
+.atrium-card-root .k-isl {
+  --tx:#F1E3BD;--f:'Amiri',serif;--cq:#E9C874
+}
+.atrium-card-root .k-isl .bg {
+  background:color-mix(in srgb,var(--brand) 32%,#0B1620)
+}
+.atrium-card-root .k-isl .bn {
+  font-size:14px;color:#EBCB7C
+}
+/* 03 japanese */
+.atrium-card-root .k-jp {
+  --tx:#1F1A14;--f:'Shippori Mincho',serif;--cq:var(--brand)
+}
+.atrium-card-root .k-jp .bg {
+  background:repeating-linear-gradient(80deg,rgba(0,0,0,.025) 0 1px,transparent 1px 5px),radial-gradient(circle at 30% 20%,rgba(255,255,255,.55),transparent 50%),#F1EBDD
+}
+.atrium-card-root .k-jp .bn {
+  font-size:12.5px
+}
+.atrium-card-root .k-jp .hd2 {
+  left:22px
+}
+.atrium-card-root .k-jp .cl {
+  left:22px
+}
+/* 04 rococo */
+.atrium-card-root .k-roc {
+  --tx:#5A3328;--f:'Pinyon Script',cursive;--cq:#B98368
+}
+.atrium-card-root .k-roc .bg {
+  background:radial-gradient(circle,rgba(255,255,255,.7) 1px,transparent 1.5px) 0 0/9px 9px,linear-gradient(135deg,#FBEDEA,#F3DDDF 60%,#EBD3DA)
+}
+.atrium-card-root .k-roc .bn {
+  font-size:19px;font-weight:400
+}
+/* 05 arts and crafts */
+.atrium-card-root .k-acr {
+  --tx:#2A2619;--f:'Fraunces',serif;--cq:var(--bd)
+}
+.atrium-card-root .k-acr .bg {
+  background:#DAD3B2
+}
+.atrium-card-root .k-acr .bn {
+  font-size:11.5px
+}
+.atrium-card-root .k-acr .hd2 {
+  background:rgba(218,211,178,.94);padding:3px 8px 3px 3px;border-radius:5px;left:14px;top:15px
+}
+.atrium-card-root .k-acr .cl {
+  background:rgba(218,211,178,.94);padding:3px 8px;border-radius:5px;left:14px;bottom:26px
+}
+/* 06 pointillism */
+.atrium-card-root .k-pt {
+  --tx:#1D1A24;--f:'DM Serif Display',serif;--cq:var(--bd)
+}
+.atrium-card-root .k-pt .bg {
+  background:radial-gradient(ellipse at 22% 78%,rgba(255,255,255,.85),transparent 55%),radial-gradient(circle at 30% 30%,color-mix(in srgb,var(--brand) 85%,#fff) 1.5px,transparent 1.8px) 0 0/7px 7px,radial-gradient(circle at 70% 70%,#3B6FB6 1.3px,transparent 1.6px) 3px 3px/7px 7px,radial-gradient(circle,#E8C547 1.1px,transparent 1.4px) 5px 1px/9px 9px,#F3EEDF
+}
+.atrium-card-root .k-pt .bn {
+  font-size:13px
+}
+.atrium-card-root .k-pt .hd2 {
+  background:rgba(255,255,255,.88);padding:3px 8px 3px 3px;border-radius:6px
+}
+.atrium-card-root .k-pt .cl {
+  background:rgba(255,255,255,.88);padding:3px 8px;border-radius:5px
+}
+/* 07 cubism */
+.atrium-card-root .k-cub {
+  --tx:#1A1510;--f:'Abril Fatface',serif;--cq:#1A1510
+}
+.atrium-card-root .k-cub .bg {
+  background:#D8C9A3
+}
+.atrium-card-root .k-cub .bn {
+  font-size:13px;font-weight:400
+}
+.atrium-card-root .k-cub .cl {
+  background:rgba(255,255,255,.92);padding:3px 8px;border:1.2px solid #1A1510
+}
+/* 08 constructivism */
+.atrium-card-root .k-con {
+  --tx:#111;--f:'Anton',sans-serif;--cq:#111
+}
+.atrium-card-root .k-con .bg {
+  background:#EEE6D4
+}
+.atrium-card-root .k-con .bn {
+  font-size:14px;letter-spacing:.05em;text-transform:uppercase;font-weight:400
+}
+.atrium-card-root .k-con .cl {
+  background:#fff;padding:3px 8px;border:2px solid #111
+}
+/* 09 de stijl */
+.atrium-card-root .k-ds {
+  --tx:#0A0A0A;--f:'Josefin Sans',sans-serif;--cq:#0A0A0A
+}
+.atrium-card-root .k-ds .bg {
+  background:#F6F3EA
+}
+.atrium-card-root .k-ds .bn {
+  color:var(--bi);font-size:14px;text-transform:lowercase
+}
+.atrium-card-root .k-ds .lt2 {
+  background:var(--bi);color:var(--brand)
+}
+.atrium-card-root .k-ds .cl {
+  left:16px;bottom:30px;max-width:150px
+}
+.atrium-card-root .k-ds .hd2 {
+  top:14px
+}
+/* 10 mid-century */
+.atrium-card-root .k-mcm {
+  --tx:#33271A;--f:'Righteous',sans-serif;--cq:#2F7F7A
+}
+.atrium-card-root .k-mcm .bg {
+  background:#F2E8D2
+}
+.atrium-card-root .k-mcm .bn {
+  font-size:12.5px;font-weight:400
+}
+/* 11 pop art */
+.atrium-card-root .k-pop {
+  --tx:#000;--f:'Bangers',cursive;--cq:#000
+}
+.atrium-card-root .k-pop .bg {
+  background:radial-gradient(circle,rgba(0,0,0,.3) 1.5px,transparent 1.8px) 0 0/6px 6px,var(--bl)
+}
+.atrium-card-root .k-pop .bn {
+  font-size:16px;letter-spacing:.04em;font-weight:400;text-shadow:1.5px 1.5px 0 #fff
+}
+.atrium-card-root .k-pop .cl {
+  background:#fff;padding:3px 8px;border:2.5px solid #000;box-shadow:3px 3px 0 #000
+}
+.atrium-card-root .k-pop .qp {
+  box-shadow:4px 4px 0 #000;outline:2.5px solid #000
+}
+/* 12 op art */
+.atrium-card-root .k-op {
+  --tx:#000;--f:'Syne',sans-serif;--cq:var(--brand)
+}
+.atrium-card-root .k-op .bg {
+  background:repeating-radial-gradient(circle at 79% 42%,#0A0A0A 0 3px,#fff 3px 6px)
+}
+.atrium-card-root .k-op .bn {
+  font-size:12px
+}
+.atrium-card-root .k-op .hd2 {
+  background:#fff;padding:3px 9px 3px 3px;border-radius:6px;border:2px solid #000
+}
+.atrium-card-root .k-op .cl {
+  background:#fff;padding:3px 8px;border:2px solid #000
+}
+/* 13 memphis */
+.atrium-card-root .k-mem {
+  --tx:#000;--f:'Lilita One',cursive;--cq:#000
+}
+.atrium-card-root .k-mem .bg {
+  background:#FFF1D6
+}
+.atrium-card-root .k-mem .bn {
+  font-size:14px;font-weight:400
+}
+/* 14 synthwave */
+.atrium-card-root .k-syn {
+  --tx:#FFE9FB;--f:'Audiowide',sans-serif;--cq:#FF4FD8
+}
+.atrium-card-root .k-syn .bg {
+  background:linear-gradient(#1A0B38 0%,#3C1260 45%,color-mix(in srgb,var(--brand) 70%,#2a0a3a) 100%)
+}
+.atrium-card-root .k-syn .bn {
+  font-size:10.5px;font-weight:400;letter-spacing:.06em;text-shadow:0 0 6px #FF4FD8
+}
+.atrium-card-root .k-syn .cl {
+  text-shadow:0 0 6px rgba(255,79,216,.7)
+}
+.atrium-card-root .k-syn .qp {
+  box-shadow:0 0 0 2px #FF4FD8,0 0 14px rgba(255,79,216,.7)
+}
+/* 15 carbon */
+.atrium-card-root .k-car {
+  --tx:#F1F1F1;--f:'Russo One',sans-serif;--cq:var(--bl)
+}
+.atrium-card-root .k-car .bg {
+  background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.09) 48%,transparent 60%),linear-gradient(135deg,#1a1a1c 25%,transparent 25%) -4px 0/8px 8px,linear-gradient(225deg,#1a1a1c 25%,transparent 25%) -4px 0/8px 8px,linear-gradient(315deg,#1a1a1c 25%,transparent 25%) 0 0/8px 8px,linear-gradient(45deg,#1a1a1c 25%,#27272b 25%) 0 0/8px 8px
+}
+.atrium-card-root .k-car .bn {
+  font-size:11px;font-weight:400;letter-spacing:.06em;text-transform:uppercase
+}
+/* 16 aurora */
+.atrium-card-root .k-aur {
+  --tx:#F5F7FF;--f:'Manrope',sans-serif;--cq:#fff
+}
+.atrium-card-root .k-aur .bg {
+  background:radial-gradient(circle at 12% 18%,color-mix(in srgb,var(--brand) 85%,transparent),transparent 45%),radial-gradient(circle at 85% 12%,#6A5CFF,transparent 42%),radial-gradient(circle at 70% 90%,#16C7B8,transparent 45%),radial-gradient(circle at 20% 95%,color-mix(in srgb,var(--bl) 80%,transparent),transparent 40%),#0B1020
+}
+.atrium-card-root .k-aur .bn {
+  font-size:12px;font-weight:800
+}
+.atrium-card-root .k-aur .hd2 {
+  left:18px;top:17px
+}
+.atrium-card-root .k-aur .cl {
+  left:18px
+}
+
+/* === SERIES 0 : CARTES DE BASE (4 Layouts × 4 Surfaces) === */
+.atrium-card-root .cd[class*="k-b-"] {
+  --f:'Barlow Condensed','Inter',sans-serif;
+}
+.atrium-card-root .cd[class*="k-b-"] .bn {
+  font-size:12px;letter-spacing:.02em;font-weight:700
+}
+.atrium-card-root .k-s-cla {
+  --tx:#0C0D10;--cq:var(--bd)
+}
+.atrium-card-root .k-s-cla .bg {
+  background:#FFFFFF
+}
+.atrium-card-root .k-s-som {
+  --tx:#F5F6F8;--cq:var(--bl)
+}
+.atrium-card-root .k-s-som .bg {
+  background:#0C0D10
+}
+.atrium-card-root .k-s-cou {
+  --tx:var(--bi);--cq:var(--bd)
+}
+.atrium-card-root .k-s-cou .bg {
+  background:var(--brand)
+}
+.atrium-card-root .k-s-cou .lt2 {
+  background:var(--bi);color:var(--brand)
+}
+.atrium-card-root .k-s-duo {
+  --tx:#0C0D10;--cq:var(--bd)
+}
+.atrium-card-root .k-s-duo .bg {
+  background:linear-gradient(135deg,color-mix(in srgb,var(--brand) 38%,#FFFFFF) 0%,color-mix(in srgb,var(--brand) 12%,#FFFFFF) 100%)
+}
+
+/* Layout: Classique (k-b-cla) */
+.atrium-card-root .k-b-cla .base-rule {
+  position:absolute;left:14px;top:48px;width:154px;height:2px;z-index:1;background:var(--brand);border-radius:1px
+}
+.atrium-card-root .k-b-cla.k-s-cou .base-rule {
+  background:var(--bi);opacity:.55
+}
+
+/* Layout: Bandeau (k-b-ban) */
+.atrium-card-root .k-b-ban .base-band {
+  position:absolute;left:0;top:0;width:296px;height:48px;z-index:1;background:var(--brand)
+}
+.atrium-card-root .k-b-ban.k-s-cou .base-band {
+  background:var(--bd)
+}
+.atrium-card-root .k-b-ban .hd2 {
+  left:14px;top:14px
+}
+.atrium-card-root .k-b-ban .bn {
+  color:var(--bi)
+}
+.atrium-card-root .k-b-ban .lt2 {
+  background:var(--bi);color:var(--brand)
+}
+.atrium-card-root .k-b-ban .nfc-slot {
+  top:14px;color:var(--bi)
+}
+.atrium-card-root .k-b-ban .qp {
+  top:54px
+}
+
+/* Layout: Tranche (k-b-tra) */
+.atrium-card-root .k-b-tra .base-spine {
+  position:absolute;left:0;top:0;bottom:0;width:60px;z-index:1;background:var(--brand)
+}
+.atrium-card-root .k-b-tra.k-s-cou .base-spine {
+  background:var(--bd)
+}
+.atrium-card-root .k-b-tra .hd2 {
+  left:14px;top:14px;width:36px;height:159px;max-width:36px;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:8px
+}
+.atrium-card-root .k-b-tra .lt2 {
+  background:var(--bi);color:var(--brand)
+}
+.atrium-card-root .k-b-tra .bn {
+  writing-mode:vertical-rl;transform:rotate(180deg);max-height:110px;color:var(--bi);white-space:nowrap;display:block;line-height:1.1
+}
+.atrium-card-root .k-b-tra .cl {
+  left:74px;bottom:24px;max-width:102px
+}
+
+/* Layout: Héros (k-b-her) */
+.atrium-card-root .k-b-her .hd2 {
+  max-width:156px
+}
+.atrium-card-root .k-b-her .bn {
+  font-size:13.5px
+}
+.atrium-card-root .k-b-her .qp {
+  right:14px;top:28px;width:104px;height:104px
+}
+.atrium-card-root .k-b-her .cl {
+  max-width:146px
+}
+
+/* Series 0 Logo Modes */
+.atrium-card-root[data-logo-style="round_color"] .lt2 {
+  border-radius:50%;width:26px;height:26px
+}
+.atrium-card-root[data-logo-style="wide_mono"] .lt2,
+.atrium-card-root[data-logo-style="wide_color"] .lt2 {
+  width:44px;height:22px;border-radius:5px
+}
+.atrium-card-root[data-logo-style="wide_mono"] .cd.k-b-tra .lt2,
+.atrium-card-root[data-logo-style="wide_color"] .cd.k-b-tra .lt2 {
+  width:36px;height:20px
+}
+.atrium-card-root[data-logo-style="tall_color"] .lt2 {
+  width:22px;height:30px;border-radius:5px
+}
+.atrium-card-root[data-logo-style="tall_color"] .cd.k-b-tra .lt2 {
+  width:22px;height:28px
+}
+.atrium-card-root[data-logo-style="none"] .lt2 {
+  display:none
+}
+.atrium-card-root[data-logo="1"][data-logo-style="square_mono"] .lt2 img,
+.atrium-card-root[data-logo="1"][data-logo-style="wide_mono"] .lt2 img {
+  filter:grayscale(1) contrast(1.25)
+}
+
+/* Series 0 Typography Presets & Uppercase Toggle */
+.atrium-card-root[data-typo="atrium"] .cd[class*="k-b-"] {
+  --f:'Barlow Condensed','Inter',sans-serif
+}
+.atrium-card-root[data-typo="serif"] .cd[class*="k-b-"] {
+  --f:'Playfair Display','Amiri',serif
+}
+.atrium-card-root[data-typo="serif"] .cd[class*="k-b-"] .cl b {
+  font-family:'Playfair Display','Amiri',serif
+}
+.atrium-card-root[data-typo="geometric"] .cd[class*="k-b-"] {
+  --f:'Manrope','Josefin Sans','Inter',sans-serif
+}
+.atrium-card-root[data-typo="geometric"] .cd[class*="k-b-"] .cl b {
+  font-family:'Manrope','Josefin Sans','Inter',sans-serif
+}
+.atrium-card-root[data-typo="slab"] .cd[class*="k-b-"] {
+  --f:'Fraunces','Shippori Mincho',serif
+}
+.atrium-card-root[data-typo="slab"] .cd[class*="k-b-"] .cl b {
+  font-family:'Fraunces','Shippori Mincho',serif
+}
+.atrium-card-root[data-typo="arabic_rtl"] .cd[class*="k-b-"] {
+  --f:'Cairo','Amiri','Inter',sans-serif
+}
+.atrium-card-root[data-typo="arabic_rtl"] .cd[class*="k-b-"] .bn,
+.atrium-card-root[data-typo="arabic_rtl"] .cd[class*="k-b-"] .cl b,
+.atrium-card-root[data-typo="arabic_rtl"] .cd[class*="k-b-"] .cl small,
+.atrium-card-root[data-typo="arabic_rtl"] .cd[class*="k-b-"] .cl span {
+  font-family:'Cairo','Amiri','Inter',sans-serif
+}
+.atrium-card-root[data-upper="0"] .cd[class*="k-b-"] .cl b {
+  text-transform:none;letter-spacing:.01em
+}
+
+/* === SERIES 3 : TECHNIQUES & MATIÈRES === */
+/* 01 amazigh weaving */
+.atrium-card-root .k-ama { --tx:#241910;--f:'Manrope',sans-serif;--cq:var(--brand) }
+.atrium-card-root .k-ama .bg { background:repeating-linear-gradient(90deg,rgba(120,90,50,.04) 0 1px,transparent 1px 4px),#EFE6D5 }
+.atrium-card-root .k-ama .bn { font-weight:800;font-size:11.5px;letter-spacing:.01em }
+/* 02 enluminure */
+.atrium-card-root .k-enl { --tx:#2A1E0F;--f:'Cinzel',serif;--cq:#C9A24B }
+.atrium-card-root .k-enl .bg { background:radial-gradient(ellipse at 30% 30%,rgba(255,255,255,.4),transparent 55%),#F4EAD2 }
+.atrium-card-root .k-enl .bn { font-size:10px;letter-spacing:.07em;text-transform:uppercase }
+/* 03 xylographie */
+.atrium-card-root .k-xyl { --tx:#111111;--f:'UnifrakturCook',serif;--cq:#111111 }
+.atrium-card-root .k-xyl .bg { background:repeating-linear-gradient(0deg,rgba(0,0,0,.04) 0 1px,transparent 1px 4px),#F3ECD9 }
+.atrium-card-root .k-xyl .bn { font-size:14.5px;font-weight:700 }
+/* 04 typographie en relief */
+.atrium-card-root .k-typ { --tx:#1E1B18;--f:'Cormorant Garamond',serif;--cq:var(--bd) }
+.atrium-card-root .k-typ .bg { background:#F5F2EA }
+.atrium-card-root .k-typ .bn { font-size:13.5px;font-style:italic;text-shadow:0 1px 0 rgba(255,255,255,.8) }
+.atrium-card-root .k-typ .cl b { text-shadow:0 1px 0 rgba(255,255,255,.85) }
+/* 05 iznik floral */
+.atrium-card-root .k-izn { --tx:#132B52;--f:'Amiri',serif;--cq:#153E8A }
+.atrium-card-root .k-izn .bg { background:radial-gradient(circle at 75% 40%,rgba(34,152,157,.12),transparent 50%),#F4F5F7 }
+.atrium-card-root .k-izn .bn { font-size:13.5px }
+.atrium-card-root .k-izn .hd2 { top:18px }
+/* 06 marqueterie */
+.atrium-card-root .k-mar { --tx:#F7EEDB;--f:'Playfair Display',serif;--cq:#E8D5B0 }
+.atrium-card-root .k-mar .bg { background:repeating-linear-gradient(90deg,rgba(0,0,0,.08) 0 1px,transparent 1px 5px),#8D6039 }
+.atrium-card-root .k-mar .bn { font-size:12px }
+/* 07 papier découpé */
+.atrium-card-root .k-pap { --tx:var(--bi);--f:'Fraunces',serif;--cq:#FFFFFF }
+.atrium-card-root .k-pap .bg { background:var(--brand) }
+.atrium-card-root .k-pap .bn { color:var(--bi);font-size:12px }
+.atrium-card-root .k-pap .lt2 { background:var(--bi);color:var(--brand) }
+/* 08 aquarelle */
+.atrium-card-root .k-aqu { --tx:#1D1B18;--f:'DM Serif Display',serif;--cq:var(--bd) }
+.atrium-card-root .k-aqu .bg { background:radial-gradient(ellipse at 18% 24%,rgba(255,255,255,.6),transparent 50%),#F6F2EA }
+.atrium-card-root .k-aqu .bn { font-size:12.5px }
+/* 09 cartographie */
+.atrium-card-root .k-map { --tx:#241D14;--f:'Marcellus',serif;--cq:#6B5639 }
+.atrium-card-root .k-map .bg { background:radial-gradient(ellipse at center,transparent 58%,rgba(107,86,57,.18)),#EFE6D0 }
+.atrium-card-root .k-map .bn { font-size:11.5px;letter-spacing:.04em;text-transform:uppercase }
+/* 10 vitrail tiffany */
+.atrium-card-root .k-vit { --tx:#F7F4EC;--f:'Poiret One',sans-serif;--cq:#D4AF37 }
+.atrium-card-root .k-vit .bg { background:#141920 }
+.atrium-card-root .k-vit .bn { font-size:11px;letter-spacing:.08em;text-transform:uppercase }
+/* 11 maroquinerie */
+.atrium-card-root .k-cui { --tx:#F5ECDC;--f:'Bodoni Moda',serif;--cq:#D4AF37 }
+.atrium-card-root .k-cui .bg { background:radial-gradient(ellipse at 30% 25%,rgba(255,255,255,.08),transparent 45%),radial-gradient(rgba(0,0,0,.18) 1px,transparent 1.4px) 0 0/4px 4px,#5A3928 }
+.atrium-card-root .k-cui .bn { font-size:11px;letter-spacing:.05em;color:#F4DFA2 }
+/* 12 circuit imprimé */
+.atrium-card-root .k-pcb { --tx:#EDF5EE;--f:'JetBrains Mono',monospace;--cq:#C8A252 }
+.atrium-card-root .k-pcb .bg { background:radial-gradient(ellipse at 80% 30%,rgba(200,162,82,.1),transparent 45%),#183D2B }
+.atrium-card-root .k-pcb .bn { font-size:9.5px;letter-spacing:.04em;text-transform:uppercase }
+/* 13 risographie */
+.atrium-card-root .k-ris { --tx:#141414;--f:'Righteous',sans-serif;--cq:#2352D1 }
+.atrium-card-root .k-ris .bg { background:radial-gradient(rgba(0,0,0,.05) .9px,transparent 1.2px) 0 0/5px 5px,#F7F4EC }
+.atrium-card-root .k-ris .bn { font-size:12.5px }
+/* 14 pixel art 8 bits */
+.atrium-card-root .k-pix { --tx:#F5F7FF;--f:'Chakra Petch',sans-serif;--cq:#FF5CA8 }
+.atrium-card-root .k-pix .bg { background:linear-gradient(180deg,#0E0D24 0%,#1A1744 72%,#2B1C58 100%) }
+.atrium-card-root .k-pix .bn { font-size:10.5px;letter-spacing:.05em;text-transform:uppercase }
+/* 15 holographique */
+.atrium-card-root .k-hol { --tx:#1A1D28;--f:'Syne',sans-serif;--cq:#4F46E5 }
+.atrium-card-root .k-hol .bg { background:linear-gradient(125deg,#D8E7FA 0%,#F6D7F3 34%,#D4F7EB 68%,#FBF1C8 100%) }
+.atrium-card-root .k-hol .bn { font-size:11.5px;font-weight:800 }
+/* 16 isométrique */
+.atrium-card-root .k-iso { --tx:#181A20;--f:'Manrope',sans-serif;--cq:var(--brand) }
+.atrium-card-root .k-iso .bg { background:#F2F0EC }
+.atrium-card-root .k-iso .bn { font-size:12px;font-weight:800 }
+
+/* === SERIES 4 : PATRIMOINES & ÉPHÉMÈRES === */
+/* 01 cunéiforme */
+.atrium-card-root .k-cun { --tx:#2A1E10;--f:'Cinzel',serif;--cq:#5C4326 }
+.atrium-card-root .k-cun .bg { background:radial-gradient(ellipse at 25% 25%,rgba(255,255,255,.22),transparent 50%),radial-gradient(rgba(80,55,25,.12) 1px,transparent 1.3px) 0 0/4px 4px,#C6B08E }
+.atrium-card-root .k-cun .bn { font-size:10.5px;letter-spacing:.06em;text-transform:uppercase }
+/* 02 céramique grecque */
+.atrium-card-root .k-gre { --tx:#16110D;--f:'Cinzel',serif;--cq:#C86D44 }
+.atrium-card-root .k-gre .bg { background:radial-gradient(ellipse at 30% 40%,rgba(255,210,175,.18),transparent 50%),#C86D44 }
+.atrium-card-root .k-gre .bn { font-size:10px;letter-spacing:.07em;text-transform:uppercase }
+.atrium-card-root .k-gre .hd2 { top:22px }
+/* 03 architecture du M'zab */
+.atrium-card-root .k-mza { --tx:#261E16;--f:'Amiri',serif;--cq:var(--brand) }
+.atrium-card-root .k-mza .bg { background:#F3ECE0 }
+.atrium-card-root .k-mza .bn { font-size:13px }
+/* 04 héraldique */
+.atrium-card-root .k-her { --tx:#141A26;--f:'Cinzel',serif;--cq:#162642 }
+.atrium-card-root .k-her .bg { background:#F3EFE4 }
+.atrium-card-root .k-her .hd2 { top:14px }
+.atrium-card-root .k-her .bn { color:#FFFFFF;font-size:10px;letter-spacing:.06em;text-transform:uppercase }
+.atrium-card-root .k-her .nfc-slot { color:#D4AF37 }
+/* 05 porcelaine bleu et blanc */
+.atrium-card-root .k-por { --tx:#143266;--f:'Shippori Mincho',serif;--cq:#1F4B8E }
+.atrium-card-root .k-por .bg { background:radial-gradient(ellipse at 25% 25%,#FFFFFF,#F4F3EE 60%,#EAECE6 100%) }
+.atrium-card-root .k-por .bn { font-size:12px }
+/* 06 tapis persan */
+.atrium-card-root .k-tap { --tx:#F7EBCD;--f:'Amiri',serif;--cq:#E5C16C }
+.atrium-card-root .k-tap .bg { background:repeating-linear-gradient(45deg,rgba(255,255,255,.04) 0 1px,transparent 1px 4px),#5E1D1F }
+.atrium-card-root .k-tap .bn { font-size:13.5px;color:#F7EBCD }
+.atrium-card-root .k-tap .hd2 { left:16px;top:16px }
+.atrium-card-root .k-tap .cl { left:16px }
+/* 07 atlas céleste */
+.atrium-card-root .k-cel { --tx:#F5E7C1;--f:'Cormorant Garamond',serif;--cq:#D8B968 }
+.atrium-card-root .k-cel .bg { background:radial-gradient(ellipse at 75% 42%,rgba(216,185,104,.16),transparent 52%),#0D1B36 }
+.atrium-card-root .k-cel .bn { font-size:14px;font-style:italic }
+/* 08 herbier */
+.atrium-card-root .k-hbr { --tx:#262119;--f:'Cormorant Garamond',serif;--cq:#4D5E3A }
+.atrium-card-root .k-hbr .bg { background:#EFE8D7 }
+.atrium-card-root .k-hbr .bn { font-size:13.5px;font-style:italic }
+/* 09 timbre-poste */
+.atrium-card-root .k-tim { --tx:#241F19;--f:'Playfair Display',serif;--cq:#5A4D3E }
+.atrium-card-root .k-tim .bg { background:repeating-linear-gradient(0deg,rgba(0,0,0,.04) 0 1px,transparent 1px 3px),#F1EAD8 }
+.atrium-card-root .k-tim .bn { font-size:12px }
+.atrium-card-root .k-tim .hd2 { left:16px;top:16px }
+/* 10 étiquette victorienne */
+.atrium-card-root .k-vic { --tx:#F6ECD6;--f:'Abril Fatface',serif;--cq:#DFBE6F }
+.atrium-card-root .k-vic .bg { background:radial-gradient(ellipse at 30% 30%,rgba(255,215,170,.12),transparent 55%),#7B2418 }
+.atrium-card-root .k-vic .bn { font-size:12.5px;color:#F6ECD6 }
+/* 11 futurisme italien */
+.atrium-card-root .k-fui { --tx:#111111;--f:'Anton',sans-serif;--cq:var(--brand) }
+.atrium-card-root .k-fui .bg { background:#F3EFE4 }
+.atrium-card-root .k-fui .bn { font-size:13px;letter-spacing:.04em;text-transform:uppercase }
+/* 12 dada collage */
+.atrium-card-root .k-dad { --tx:#111111;--f:'Bebas Neue',sans-serif;--cq:#111111 }
+.atrium-card-root .k-dad .bg { background:radial-gradient(rgba(0,0,0,.09) 1px,transparent 1.2px) 0 0/4px 4px,#E7DFCE }
+.atrium-card-root .k-dad .bn { font-size:14.5px;letter-spacing:.05em }
+/* 13 enseigne néon (uses .k-s4neo to never clash with S1 .k-neo) */
+.atrium-card-root .k-s4neo { --tx:#FFF3F8;--f:'Audiowide',sans-serif;--cq:#FF4FD8 }
+.atrium-card-root .k-s4neo .bg { background:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px) 0 0/14px 10px,linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px) 0 0/22px 10px,#161015 }
+.atrium-card-root .k-s4neo .bn { font-size:10.5px;text-shadow:0 0 8px #FF4FD8 }
+.atrium-card-root .k-s4neo .qp { box-shadow:0 0 0 2px #FF4FD8,0 0 12px rgba(255,79,216,.65) }
+/* 14 action painting */
+.atrium-card-root .k-act { --tx:#111111;--f:'Syne',sans-serif;--cq:#111111 }
+.atrium-card-root .k-act .bg { background:#EDE6D5 }
+.atrium-card-root .k-act .bn { font-size:12px;font-weight:800 }
+/* 15 terminal phosphore */
+.atrium-card-root .k-ter { --tx:#FFB444;--f:'JetBrains Mono',monospace;--cq:#FFB444 }
+.atrium-card-root .k-ter .bg { background:#0D0E10 }
+.atrium-card-root .k-ter .hd2 { left:18px;top:14px }
+.atrium-card-root .k-ter .bn { font-size:10px;letter-spacing:.03em }
+.atrium-card-root .k-ter .cl { left:18px;bottom:24px }
+.atrium-card-root .k-ter .cl b { font-family:'JetBrains Mono',monospace }
+.atrium-card-root .s4-ter-cli {
+  position:absolute;left:18px;top:48px;width:158px;height:42px;z-index:2;
+  font:500 6.5px/1.45 'JetBrains Mono',monospace;color:#FFB444;opacity:.92;
+  text-shadow:0 0 5px rgba(255,180,68,.4);overflow:hidden
+}
+/* 16 marbre et dorure (uses .k-marb to never clash with S3 .k-mar) */
+.atrium-card-root .k-marb { --tx:#1F1D1B;--f:'Bodoni Moda',serif;--cq:#C9A24B }
+.atrium-card-root .k-marb .bg { background:radial-gradient(ellipse at 20% 20%,#FFFFFF,#F5F3EE 65%,#EAE6DC 100%) }
+.atrium-card-root .k-marb .bn { font-size:12px;letter-spacing:.03em }
+
+/* === Locked Variables & Interactive Recolor Defaults === */
+.atrium-card-root {
+  --brand: #E8643F;
+  --bd: color-mix(in srgb, var(--brand) 58%, #000);
+  --bl: color-mix(in srgb, var(--brand) 45%, #fff);
+  --bi: #FFFFFF;
+  position: relative;
+  display: inline-block;
+  font-family: 'Inter', sans-serif;
+}
+
+.atrium-card-root .cd {
+  contain: layout style paint;
+}
+
+.atrium-card-root .lt2 {
+  padding: 2px;
+  box-sizing: border-box;
+}
+
+.atrium-card-root[data-logo="1"] .lt2 {
+  background: #FFFFFF;
+  border: 0.5px solid rgba(10, 10, 10, 0.08);
+}
+
+.atrium-card-root[data-logo="1"][data-logo-transparent="1"] .lt2 {
+  background: rgba(255, 255, 255, 0.92);
+}
+
+.atrium-card-root[data-logo="1"][data-logo-engraved="1"] .lt2 {
+  background: color-mix(in srgb, var(--brand) 16%, rgba(255, 255, 255, 0.88));
+}
+
+.atrium-card-root[data-logo="1"][data-logo-engraved="1"] .lt2 img {
+  filter: grayscale(1) contrast(1.25);
+  mix-blend-mode: multiply;
+}
+
+.atrium-card-root .bn {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  word-break: break-word;
+}
+
+.atrium-card-root .cl b {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.atrium-card-root .cl span {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Front NFC contactless slot (locked at right: 14, top: 8, size 20x18) */
+.atrium-card-root .nfc-slot {
+  position: absolute;
+  right: 14px;
+  top: 8px;
+  width: 20px;
+  height: 18px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--tx);
+  opacity: 0.82;
+  pointer-events: none;
+}
+
+.atrium-card-root .nfc-slot[data-fitted="false"] {
+  opacity: 0.45;
+}
+
+/* === RTL Mirroring (Header & Client Info Mirror; QR Plate, Barcode & Atrium Chip Locked) === */
+.atrium-card-root .cd[dir="rtl"] .hd2 {
+  left: auto;
+  right: 118px;
+  flex-direction: row-reverse;
+  text-align: right;
+  max-width: 164px;
+}
+
+.atrium-card-root .cd[dir="rtl"].k-sw .hd2 {
+  right: auto;
+  left: 14px;
+  align-items: flex-end;
+  text-align: right;
+}
+
+.atrium-card-root .cd[dir="rtl"] .cl {
+  left: auto;
+  right: 118px;
+  text-align: right;
+}
+
+.atrium-card-root .cd[dir="rtl"].k-sw .cl {
+  right: auto;
+  left: 14px;
+  text-align: right;
+}
+
+.atrium-card-root .cd[dir="rtl"].k-b-her .hd2,
+.atrium-card-root .cd[dir="rtl"].k-b-her .cl {
+  right: 128px;
+}
+
+.atrium-card-root .cd[dir="rtl"].k-b-ban .hd2 {
+  left: auto;
+  right: 118px;
+}
+
+.atrium-card-root .cd[dir="rtl"].k-b-tra .hd2 {
+  right: auto;
+  left: 14px;
+  top: 14px;
+  width: 36px;
+  height: 159px;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.atrium-card-root .cd[dir="rtl"].k-b-tra .cl {
+  right: auto;
+  left: 74px;
+  width: 102px;
+  text-align: right;
+}
+
+.atrium-card-root .cd[dir="rtl"].k-ter .s4-ter-cli {
+  left: 14px;
+}
+
+.atrium-card-root .cd[dir="rtl"] .bn,
+.atrium-card-root .cd[dir="rtl"] .cl b,
+.atrium-card-root .cd[dir="rtl"] .cl small,
+.atrium-card-root .cd[dir="rtl"] .cl span {
+  font-family: 'Amiri', 'Cairo', 'Noto Sans Arabic', sans-serif;
+}
+
+.atrium-card-root[data-typo="arabic_rtl"] .cd[class*="k-b-"] .bn,
+.atrium-card-root[data-typo="arabic_rtl"] .cd[class*="k-b-"] .cl b,
+.atrium-card-root[data-typo="arabic_rtl"] .cd[class*="k-b-"] .cl small,
+.atrium-card-root[data-typo="arabic_rtl"] .cd[class*="k-b-"] .cl span {
+  font-family: 'Cairo', 'Amiri', 'Inter', sans-serif;
+}
+
+/* === Back of Card Layout (Strict 4mm Safe Zone + Zero Slot Collision) === */
+.atrium-card-root .cd-back .orn-back {
+  opacity: 0.28;
+  pointer-events: none;
+}
+
+.atrium-card-root .back-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.24) 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.atrium-card-root .cd-back .hd2-back {
+  position: absolute;
+  left: 14px;
+  top: 14px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  max-width: 170px;
+  height: 28px;
+}
+
+.atrium-card-root .cd-back .hd2-back .lt2 {
+  background: var(--tb);
+  color: var(--bi);
+}
+
+.atrium-card-root[data-logo="1"] .cd-back .hd2-back .lt2 {
+  background: #FFFFFF;
+}
+
+.atrium-card-root .cd-back .hd2-back .bn {
+  background: rgba(255, 255, 255, 0.94);
+  color: #17130F;
+  padding: 2px 7px;
+  border-radius: 5px;
+  border: 0.5px solid rgba(10, 10, 10, 0.1);
+  text-shadow: none;
+  max-width: 136px;
+}
+
+.atrium-card-root .cd-back .nfc-hint-slot {
+  position: absolute;
+  right: 14px;
+  top: 14px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 90px;
+  min-width: 20px;
+  min-height: 18px;
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.92);
+  color: #141210;
+  border: 0.5px solid rgba(10, 10, 10, 0.12);
+  font: 600 6px/1.15 'Inter', sans-serif;
+  box-sizing: border-box;
+}
+
+.atrium-card-root .cd-back .return-info-slot {
+  position: absolute;
+  left: 14px;
+  top: 50px;
+  width: 268px;
+  height: 50px;
+  z-index: 2;
+  padding: 6px 9px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.93);
+  color: #1A1815;
+  border: 0.5px solid rgba(10, 10, 10, 0.12);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  overflow: hidden;
+}
+
+.atrium-card-root .cd-back .return-info-slot .ret-title {
+  font: 700 6.5px/1.15 'JetBrains Mono', monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #4A443D;
+}
+
+.atrium-card-root .cd-back .return-info-slot .ret-line {
+  font: 500 7.2px/1.25 'Inter', sans-serif;
+  color: #17130F;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-variant-numeric: tabular-nums;
+}
+
+.atrium-card-root .cd-back .barcode-plate {
+  position: absolute;
+  left: 48px;
+  top: 112px;
+  width: 200px;
+  height: 40px;
+  z-index: 2;
+  background: #FFFFFF;
+  border-radius: 4px;
+  border: 0.75px solid rgba(10, 10, 10, 0.14);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3px 6px 2px;
+  overflow: hidden;
+}
+
+.atrium-card-root .cd-back .barcode-plate svg {
+  display: block;
+  width: 100%;
+  height: 28px;
+}
+
+.atrium-card-root .cd-back .barcode-plate .bc-num {
+  font: 600 6.5px/1 'JetBrains Mono', monospace;
+  letter-spacing: 0.16em;
+  color: #0A0A0A;
+  font-variant-numeric: tabular-nums;
+  margin-top: 2px;
+}
+
+.atrium-card-root .cd-back[dir="rtl"] .hd2-back {
+  left: auto;
+  right: 14px;
+  flex-direction: row-reverse;
+  text-align: right;
+}
+
+.atrium-card-root .cd-back[dir="rtl"] .nfc-hint-slot {
+  right: auto;
+  left: 14px;
+  flex-direction: row-reverse;
+}
+
+.atrium-card-root .cd-back[dir="rtl"] .return-info-slot {
+  text-align: right;
+}
+
+/* === Bleed & Safe-Zone Preview Overlay === */
+.atrium-card-root[data-bleed="1"] .cd {
+  outline: 10.4px solid rgba(232, 100, 63, 0.16);
+}
